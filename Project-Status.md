@@ -14,6 +14,7 @@ An honest summary of where the project stands. This page is updated whenever the
 | Stack decision | **Pending** among Go, Rust and TypeScript. Go and Rust are the owner's preferred candidates; the comparison recommends Go; the [[Benchmark Plan|Benchmark-Plan]] decides |
 | Benchmark | **Not run yet** |
 | Technical specification | **Drafted** (revision 1): [[Technical Specification|Technical-Specification]], with open questions for the owner |
+| Testing strategy and test plans | **Drafted**: [[Testing Strategy|Testing-Strategy]] and a [[Test Plan|Test-Plan]] section per milestone; the test infrastructure is planned in issues #13 to #20; no test has run yet |
 | Licence matrix for the API | **Pending review**; until it is signed off, the licence gate denies by default |
 | Code | **None yet** |
 | Public endpoint | **None yet** |

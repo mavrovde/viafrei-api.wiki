@@ -29,6 +29,7 @@ Every answer names the publisher and licence of the data it contains. See [[Prin
 - [[Technical Specification|Technical-Specification]]: the normative, numbered requirements of the API, from protocol and envelope to operations, with a traceability matrix.
 - [[Architecture Overview|Architecture-Overview]]: how a request flows, and how the API stays independent of the platform's storage.
 - [[Data Model|Data-Model]]: the logical read model behind every answer, with diagrams, field tables, the [[mapping to the API|Data-Model-Mapping]] and a [[data dictionary|Data-Dictionary]].
+- [[Testing Strategy|Testing-Strategy]]: how the API will be tested, from unit tests to release acceptance, with a [[test plan|Test-Plan]] per milestone. Tests never touch a live data source or production.
 - [[Technology Evaluation|Technology-Evaluation]]: every technology we considered, with a verdict and a reason.
 - [[Stack Comparison|Stack-Comparison]] (Go, Rust and TypeScript) and [[Benchmark Plan|Benchmark-Plan]]: the open stack decision and how it will be made. The three designs: [[Architecture: Go|Architecture-Go]], [[Architecture: Rust|Architecture-Rust]], [[Architecture: TypeScript|Architecture-TypeScript]].
 - [[Roadmap|Roadmap]]: the phases, mapped to features. No dates are promised.

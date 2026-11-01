@@ -52,9 +52,18 @@ All third-party actions are pinned by commit SHA, and Dependabot updates the pin
 - Published to GitHub Pages from `main` on every release.
 - Examples are executed in CI against fixtures; the configuration reference is generated from code.
 
-## Nightly
+## Nightly and weekly
 
-Long fuzzing runs, the full benchmark and deep Schemathesis runs.
+Nightly: long fuzzing runs, the full benchmark, deep Schemathesis runs, load, soak and chaos scenarios on the test stack. Weekly: the full DAST scan, stress and spike runs, scheduled dependency scans and Scorecard. A nightly or weekly failure opens or updates an issue and blocks the next release until resolved.
+
+## Testing
+
+The testing approach is the [[Testing Strategy|Testing-Strategy]]; each milestone has entry and exit criteria on the [[Test Plan|Test-Plan]]; the gate per stage is on [[Test Environments and Quality Gates|Test-Environments-and-Quality-Gates]]. In short:
+
+- tests are written with the change, carry the requirement IDs they verify and are shown to fail before the fix (TST-003, TST-013);
+- tests never reach a live data source or production, and use only the synthetic fixture set ([[Test Data Management|Test-Data-Management]]);
+- every gate fails closed and prints what it checked; no test is retried to green, flaky tests are quarantined with an issue;
+- defects follow [[Defect Management|Defect-Management]], and each release publishes a test completion report.
 
 ## Definition of done
 

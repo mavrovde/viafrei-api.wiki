@@ -1,6 +1,6 @@
 # Spec: Conformance and Acceptance
 
-Part of the [[Technical Specification|Technical-Specification]]. Requirement prefix: **TEST**. Defines when an implementation **conforms** to this specification and how each verification method in the [[Spec: Traceability Matrix|Spec-Traceability-Matrix]] is carried out. The layering and quality bars are in [[Spec: Test Strategy|Spec-Test-Strategy]]; the stack-selection measurements are in [[Benchmark Plan|Benchmark-Plan]].
+Part of the [[Technical Specification|Technical-Specification]]. Requirement prefix: **TEST**. Defines when an implementation **conforms** to this specification and how each verification method in the [[Spec: Traceability Matrix|Spec-Traceability-Matrix]] is carried out. The layering and quality bars are in [[Spec: Test Strategy|Spec-Test-Strategy]]; the stack-selection measurements are in [[Benchmark Plan|Benchmark-Plan]]. How each method is carried out in practice is elaborated by the testing document set, starting at [[Testing Strategy|Testing-Strategy]]; the per-milestone entry and exit criteria are on [[Test Plan|Test-Plan]], and the security acceptance cases of TEST-008 on [[Security Test Plan|Security-Test-Plan]].
 
 ## 1. Conformance
 
@@ -47,3 +47,4 @@ flowchart LR
 | TEST-010 | **Endpoint Definition of Done.** An operation is done only when all of these hold: the approved OpenAPI fragment (LCY-001); handler tests for every status code it can return; contract validation; mapping tests over the read-contract fixtures; a parity test where a counterpart exists; licence-gate tests for every source family it reads; a configuration test for each of its limits; latency within its class in the nightly load run; documentation with executed examples; a requirement row on its Spec page; an owner in the code-owners file; and an entry in the operation inventory. | Review |
 | TEST-011 | Release acceptance MUST record the conformance claim, the requirement report (TEST-002), the load and security results, and the open SHOULD deviations. | Review |
 | TEST-012 | A requirement that cannot be verified by its method MUST be rewritten or downgraded; an unverifiable MUST is a specification defect. | Review |
+| TEST-013 | Every threat row (THR) and every OWASP API Security Top 10 (2023) risk MUST map to at least one automated test case, listed on [[Security Test Plan|Security-Test-Plan]]; a threat or risk without a test fails the release acceptance. | Review |

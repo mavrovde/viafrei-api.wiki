@@ -68,8 +68,19 @@
     - [[Risks, Assumptions and Constraints|Spec-Risks-Assumptions-Constraints]]
     - [[Traceability Matrix|Spec-Traceability-Matrix]]
 
+**Testing**
+- [[Testing Strategy|Testing-Strategy]]
+  - [[Test Plan|Test-Plan]]
+  - [[Test Data Management|Test-Data-Management]]
+  - [[Contract and Schema Testing|Contract-and-Schema-Testing]]
+  - [[Performance Test Plan|Performance-Test-Plan]]
+  - [[Security Test Plan|Security-Test-Plan]]
+  - [[Environments and Quality Gates|Test-Environments-and-Quality-Gates]]
+  - [[Test Documentation Templates|Test-Documentation-Templates]]
+  - [[Defect Management|Defect-Management]]
+- [[Testing and Quality|Testing-and-Quality]] (design summary)
+
 **Engineering**
-- [[Testing and Quality|Testing-and-Quality]]
 - [[Development Process|Development-Process]]
 - [[Contributing|Contributing]]
 

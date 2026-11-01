@@ -29,19 +29,19 @@ flowchart LR
 
 Each phase is one [GitHub milestone](https://github.com/mavrovde/viafrei-api/milestones) and ends with a release. Until the first public release, versions are **0.x pre-releases** (Semantic Versioning: anything may still change). **From the first public release on, the release version is kept in step with the ViaFrei platform version** ([[Compatibility and Versioning|Spec-Compatibility-and-Versioning]]); the interface path stays `/v1` throughout.
 
-| Version | Milestone | Phase | Issues |
-|---|---|---|---|
-| 0.1.0 | [Stack decision](https://github.com/mavrovde/viafrei-api/milestone/1) | 0 | [#2](https://github.com/mavrovde/viafrei-api/issues/2) |
-| 0.2.0 | [Skeleton and pipeline](https://github.com/mavrovde/viafrei-api/milestone/2) | 1 | [#3](https://github.com/mavrovde/viafrei-api/issues/3), [#5](https://github.com/mavrovde/viafrei-api/issues/5), [#11](https://github.com/mavrovde/viafrei-api/issues/11), [#12](https://github.com/mavrovde/viafrei-api/issues/12) |
-| 0.3.0 | [Contract and version sync](https://github.com/mavrovde/viafrei-api/milestone/3) | 2 | [#6](https://github.com/mavrovde/viafrei-api/issues/6) |
-| 0.4.0 | [Keys and licence gate](https://github.com/mavrovde/viafrei-api/milestone/4) | 3 | [#7](https://github.com/mavrovde/viafrei-api/issues/7) |
-| 0.5.0 | [Limits, tiers and deadlines](https://github.com/mavrovde/viafrei-api/milestone/5) | 4 | [#8](https://github.com/mavrovde/viafrei-api/issues/8) |
-| 0.6.0 | [Feature endpoints](https://github.com/mavrovde/viafrei-api/milestone/6) | 5 | [#10](https://github.com/mavrovde/viafrei-api/issues/10) |
-| 0.7.0 | [Performance](https://github.com/mavrovde/viafrei-api/milestone/7) | 6 | [#9](https://github.com/mavrovde/viafrei-api/issues/9) |
-| platform version at release | [First public release](https://github.com/mavrovde/viafrei-api/milestone/8) | 7 | [#4](https://github.com/mavrovde/viafrei-api/issues/4) |
-| — | [Later](https://github.com/mavrovde/viafrei-api/milestone/9) | not scheduled | — |
+| Version | Milestone | Phase | Issues | Test exit criteria |
+|---|---|---|---|---|
+| 0.1.0 | [Stack decision](https://github.com/mavrovde/viafrei-api/milestone/1) | 0 | [#2](https://github.com/mavrovde/viafrei-api/issues/2), [#13](https://github.com/mavrovde/viafrei-api/issues/13) | [Test Plan, 0.1.0](https://github.com/mavrovde/viafrei-api/wiki/Test-Plan#010-stack-decision) |
+| 0.2.0 | [Skeleton and pipeline](https://github.com/mavrovde/viafrei-api/milestone/2) | 1 | [#3](https://github.com/mavrovde/viafrei-api/issues/3), [#5](https://github.com/mavrovde/viafrei-api/issues/5), [#11](https://github.com/mavrovde/viafrei-api/issues/11), [#12](https://github.com/mavrovde/viafrei-api/issues/12), [#14](https://github.com/mavrovde/viafrei-api/issues/14) | [Test Plan, 0.2.0](https://github.com/mavrovde/viafrei-api/wiki/Test-Plan#020-skeleton-and-pipeline) |
+| 0.3.0 | [Contract and version sync](https://github.com/mavrovde/viafrei-api/milestone/3) | 2 | [#6](https://github.com/mavrovde/viafrei-api/issues/6), [#15](https://github.com/mavrovde/viafrei-api/issues/15), [#16](https://github.com/mavrovde/viafrei-api/issues/16) | [Test Plan, 0.3.0](https://github.com/mavrovde/viafrei-api/wiki/Test-Plan#030-contract-and-version-sync) |
+| 0.4.0 | [Keys and licence gate](https://github.com/mavrovde/viafrei-api/milestone/4) | 3 | [#7](https://github.com/mavrovde/viafrei-api/issues/7), [#17](https://github.com/mavrovde/viafrei-api/issues/17) | [Test Plan, 0.4.0](https://github.com/mavrovde/viafrei-api/wiki/Test-Plan#040-keys-and-licence-gate) |
+| 0.5.0 | [Limits, tiers and deadlines](https://github.com/mavrovde/viafrei-api/milestone/5) | 4 | [#8](https://github.com/mavrovde/viafrei-api/issues/8) | [Test Plan, 0.5.0](https://github.com/mavrovde/viafrei-api/wiki/Test-Plan#050-limits-tiers-and-deadlines) |
+| 0.6.0 | [Feature endpoints](https://github.com/mavrovde/viafrei-api/milestone/6) | 5 | [#10](https://github.com/mavrovde/viafrei-api/issues/10), [#18](https://github.com/mavrovde/viafrei-api/issues/18) | [Test Plan, 0.6.0](https://github.com/mavrovde/viafrei-api/wiki/Test-Plan#060-feature-endpoints) |
+| 0.7.0 | [Performance](https://github.com/mavrovde/viafrei-api/milestone/7) | 6 | [#9](https://github.com/mavrovde/viafrei-api/issues/9), [#19](https://github.com/mavrovde/viafrei-api/issues/19) | [Test Plan, 0.7.0](https://github.com/mavrovde/viafrei-api/wiki/Test-Plan#070-performance) |
+| platform version at release | [First public release](https://github.com/mavrovde/viafrei-api/milestone/8) | 7 | [#4](https://github.com/mavrovde/viafrei-api/issues/4), [#20](https://github.com/mavrovde/viafrei-api/issues/20) | [Test Plan, first public release](https://github.com/mavrovde/viafrei-api/wiki/Test-Plan#first-public-release) |
+| — | [Later](https://github.com/mavrovde/viafrei-api/milestone/9) | not scheduled | — | — |
 
-A phase may ship more than one patch release (0.2.1, …); a phase is closed when its milestone has no open issue and its acceptance row above is met.
+A phase may ship more than one patch release (0.2.1, …); a phase is closed when its milestone has no open issue, its acceptance row above is met and the test exit criteria of its [[Test Plan|Test-Plan]] section hold. The approach behind those criteria is on [[Testing Strategy|Testing-Strategy]].
 
 ## Feature order within phase 5 (planned)
 

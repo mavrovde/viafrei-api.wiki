@@ -1,6 +1,6 @@
 # Spec: CI/CD and Release
 
-Part of the [[Technical Specification|Technical-Specification]]. Requirement prefix: **REL**. Tools are named on [[Development Process|Development-Process]]; this page states the required behaviour.
+Part of the [[Technical Specification|Technical-Specification]]. Requirement prefix: **REL**. Tools are named on [[Development Process|Development-Process]]; this page states the required behaviour. Which checks run and block at each stage (pre-commit, pull request, main, nightly, weekly, release), and the testing view of these environments, are on [[Test Environments and Quality Gates|Test-Environments-and-Quality-Gates]]; the per-release test evidence is the test completion report of [[Test Documentation Templates|Test-Documentation-Templates]] (TST-019). The production API is never a test target (TST-010).
 
 ## 1. Pipeline
 
@@ -26,6 +26,7 @@ flowchart LR
 | Local | development | fixtures in a throwaway database | generated test keys | on demand |
 | CI | checks | fixtures | generated | per push |
 | Dev | integration of `main` | fixtures | `vf_test_` | each merge |
+| Test stack | performance, resilience, chaos and full DAST runs, isolated from production | the `benchmark` fixture profile | generated per run | per nightly or weekly run |
 | Staging | release candidate, production-shaped | a production-shaped fixture set, never live production data unless the licence review allows it | `vf_test_` | each release tag |
 | Sandbox | public test instance for clients | fixtures | `vf_test_` issued to clients | with each release |
 | Production | the public API | the read contract | `vf_live_` | after staging gates |

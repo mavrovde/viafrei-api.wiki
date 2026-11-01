@@ -59,7 +59,7 @@ The normative, stack-independent specification of the ViaFrei API at `https://ap
 | [[Architecture Decision Records|Spec-Architecture-Decisions]] | ADR | Template, index, ADR-0001 to ADR-0005 |
 | [[Secure SDLC and Supply Chain|Spec-Secure-SDLC-and-Supply-Chain]] | SSC | NIST SSDF mapping, SLSA, SBOM, dependency and secret policy |
 | [[Development Workflow|Spec-Development-Workflow]] | DEV | Branches, commits, reviews, Definition of Ready and Done |
-| [[Test Strategy|Spec-Test-Strategy]] | TST | Test pyramid, techniques, quality bars |
+| [[Test Strategy|Spec-Test-Strategy]] | TST | Test pyramid, techniques, quality bars; the normative summary of the testing document set |
 | [[Conformance and Acceptance|Spec-Conformance-and-Acceptance]] | TEST | Conformance, verification methods, the endpoint Definition of Done |
 | [[CI/CD and Release|Spec-CI-CD-and-Release]] | REL | Pipeline, environments, release and rollback, DORA targets |
 | [[Operations|Spec-Operations]] | OPS | SLOs, error budget, alerting, runbooks, incidents, postmortems |
@@ -67,7 +67,23 @@ The normative, stack-independent specification of the ViaFrei API at `https://ap
 | [[API Lifecycle and Governance|Spec-API-Lifecycle-and-Governance]] | LCY | Lifecycle, style guide, OpenAPI lint ruleset |
 | [[Developer Experience|Spec-Developer-Experience]] | DX | Documentation portal, sandbox, SDK policy, status page, support |
 | [[Risks, Assumptions and Constraints|Spec-Risks-Assumptions-Constraints]] | CON, ASM, RISK | Constraints, assumptions, risk register |
-| [[Traceability Matrix|Spec-Traceability-Matrix]] | — | Every requirement with its page, method and planned evidence (generated) |
+| [[Traceability Matrix|Spec-Traceability-Matrix]] | — | Every requirement with its page, method, test level, test type and planned evidence (generated) |
+
+### Testing (informative, elaborates TST and TEST)
+
+The testing document set follows ISO/IEC/IEEE 29119-3 and uses ISTQB terms. It elaborates the TST and TEST rows above and never overrides them.
+
+| Page | Content |
+|---|---|
+| [[Testing Strategy|Testing-Strategy]] | Goals, risk-based approach, principles, test levels and types, targets, flaky-test policy, gates, metrics, roles |
+| [[Test Plan|Test-Plan]] | One section per milestone from 0.1.0 to the first public release: scope, requirement IDs, entry, exit, suspension and resumption criteria |
+| [[Test Data Management|Test-Data-Management]] | The seeded synthetic fixture generator, profiles, edge cases, licences of sample data |
+| [[Contract and Schema Testing|Contract-and-Schema-Testing]] | Two-way OpenAPI conformance, fuzzing, breaking-change detection, MCP parity |
+| [[Performance Test Plan|Performance-Test-Plan]] | Load, stress, spike, soak and chaos after the stack decision; refines the [[Benchmark Plan|Benchmark-Plan]] |
+| [[Security Test Plan|Security-Test-Plan]] | Authentication and licence gate matrices, leak tests, OWASP API Top 10 and THR mapping, scans |
+| [[Test Environments and Quality Gates|Test-Environments-and-Quality-Gates]] | Environments and the gate per stage |
+| [[Test Documentation Templates|Test-Documentation-Templates]] | Test case specification and test completion report templates |
+| [[Defect Management|Defect-Management]] | Severity, priority, labels, lifecycle, regression rule |
 
 Terms are defined in the [[Glossary|Glossary]] and, for specification terms, in [[Scope, Conventions and References|Spec-Scope-and-Conventions]] section 4.
 

@@ -4,6 +4,8 @@ Every promise on [[Principles|Principles]] has a test that fails when the promis
 
 A firm rule carried over from the ViaFrei platform: **tests never call a live data provider.** All tests run against fixtures and throwaway databases.
 
+> This page is the short design summary. The full testing document set starts at [[Testing Strategy|Testing-Strategy]] (levels, types, targets, gates, roles), with a [[Test Plan|Test-Plan]] per milestone; where this summary and that set differ, the set applies.
+
 ## Test layers
 
 | Layer | How | Proves | Target |
