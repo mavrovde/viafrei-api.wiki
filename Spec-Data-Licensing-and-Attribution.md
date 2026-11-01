@@ -15,6 +15,8 @@ The API serves data under several categories of terms. The real assignment of ea
 | Terms requiring acceptance | terms the key holder must accept explicitly | Withhold until acceptance is recorded (SEC-034); carry the condition note verbatim |
 | Official texts | official warnings and similar public-authority publications | Carry the issuer, keep the original wording available, never alter levels |
 
+How every stored record links to its source, publisher and licence: [[Data Model: Provenance|Data-Model-Provenance]].
+
 ## 2. The attribution object
 
 ```json

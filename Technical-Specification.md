@@ -7,7 +7,7 @@ The normative, stack-independent specification of the ViaFrei API at `https://ap
 ## Reading order
 
 1. [[Scope, Conventions and References|Spec-Scope-and-Conventions]], then [[Protocol|Spec-Protocol]] and [[Common Envelope|Spec-Common-Envelope]].
-2. [[Resource Model|Spec-Resource-Model]] and the endpoint pages for the domain you need.
+2. [[Resource Model|Spec-Resource-Model]] and the endpoint pages for the domain you need; the [[Data Model|Data-Model]] for the logical entities behind them.
 3. [[Errors|Spec-Errors]], [[Authentication and Authorisation|Spec-Authentication-and-Authorisation]], [[Rate Limiting, Quotas and Priority|Spec-Rate-Limiting-and-Quotas]].
 4. The quality, delivery and operations pages as your role needs them.
 
@@ -33,6 +33,15 @@ The normative, stack-independent specification of the ViaFrei API at `https://ap
 | [[Data Licensing and Attribution|Spec-Data-Licensing-and-Attribution]] | LIC | Attribution objects, share-alike, conditions, the licence matrix |
 | [[Compatibility and Versioning|Spec-Compatibility-and-Versioning]] | VER | Majors, additive change, deprecation, sunset, beta |
 | [[OpenAPI Skeleton|Spec-OpenAPI-Skeleton]] | — | An OpenAPI 3.1 excerpt with the shared components |
+
+### Data model
+
+| Page | Prefix | Content |
+|---|---|---|
+| [[Data Model|Data-Model]] | DM | The logical read model: conventions, retention classes, access paths, overview diagram |
+| [[Places|Data-Model-Places]], [[Roads|Data-Model-Roads]], [[Energy|Data-Model-Energy]], [[Parking|Data-Model-Parking]], [[Transit|Data-Model-Transit]], [[Accessibility|Data-Model-Accessibility]], [[Weather|Data-Model-Weather]], [[Provenance|Data-Model-Provenance]] | — | One page per domain: entities, fields, keys, temporal behaviour, access paths, licence linkage |
+| [[Mapping|Data-Model-Mapping]] | DM | API field to logical field traceability |
+| [[Data Dictionary|Data-Dictionary]] | — | Every logical field and code list |
 
 ### Quality
 
@@ -70,7 +79,7 @@ Terms are defined in the [[Glossary|Glossary]] and, for specification terms, in 
 | 2 Constraints | [[Risks, Assumptions and Constraints|Spec-Risks-Assumptions-Constraints]] |
 | 3 Context and scope | [[Scope, Conventions and References|Spec-Scope-and-Conventions]], [[Threat Model|Spec-Threat-Model]] (C4 context) |
 | 4 Solution strategy | [[Principles|Principles]], [[Architecture Overview|Architecture-Overview]] |
-| 5 Building block view | [[Architecture Overview|Architecture-Overview]], [[Threat Model|Spec-Threat-Model]] (C4 container) |
+| 5 Building block view | [[Architecture Overview|Architecture-Overview]], [[Threat Model|Spec-Threat-Model]] (C4 container), [[Data Model|Data-Model]] (information view) |
 | 6 Runtime view | [[Protocol|Spec-Protocol]] (request sequence), [[Endpoints, Weather Risk, Driving Rules and Composed Features|Spec-Endpoints-Weather-Rules-and-Composed]] (composition) |
 | 7 Deployment view | [[CI/CD and Release|Spec-CI-CD-and-Release]] (environments) |
 | 8 Crosscutting concepts | [[Common Envelope|Spec-Common-Envelope]], [[Errors|Spec-Errors]], [[Authentication and Authorisation|Spec-Authentication-and-Authorisation]], [[Configuration Cross-Reference|Spec-Configuration-Cross-Reference]], [[Data Governance|Spec-Data-Governance]] |

@@ -1,6 +1,6 @@
 # Spec: Resource Model
 
-Part of the [[Technical Specification|Technical-Specification]]. Requirement prefixes: **FR-LOC** (shared inputs) and **FR-GEN** (rules for every operation). The model follows the bounded contexts of the [[Domain Model|Domain-Model]]: **domains and features, never storage**. No table, view or column of any store appears in a path, a parameter or a payload.
+Part of the [[Technical Specification|Technical-Specification]]. Requirement prefixes: **FR-LOC** (shared inputs) and **FR-GEN** (rules for every operation). The model follows the bounded contexts of the [[Domain Model|Domain-Model]]: **domains and features, never storage**. No table, view or column of any store appears in a path, a parameter or a payload. The logical entities each operation composes, and the trace from every public field to them, are on [[Data Model|Data-Model]] and [[Data Model: Mapping|Data-Model-Mapping]].
 
 ## 1. Operation catalogue (v1)
 

@@ -65,27 +65,28 @@ Architecture decisions (ADR-0001 onward) are records, not requirements, and are 
 | ASM | 8 |
 | RISK | 14 |
 | CONV | 13 |
+| DM | 21 |
 | SSC | 18 |
 | TST | 9 |
 | THR | 20 |
 | TM | 3 |
-| **Total** | **497** |
+| **Total** | **518** |
 
 | Method | Requirements |
 |---|---|
-| Review | 95 |
-| Handler | 78 |
-| Unit | 55 |
+| Review | 100 |
+| Handler | 79 |
+| Unit | 58 |
 | Ops | 50 |
-| Contract | 43 |
-| Lint | 36 |
+| Contract | 48 |
+| Lint | 38 |
 | Security | 28 |
 | Scenario | 26 |
 | Threat | 20 |
-| Load | 19 |
+| Load | 20 |
 | Docs | 17 |
 | Config | 15 |
-| Mapping | 8 |
+| Mapping | 12 |
 | Parity | 7 |
 
 ## Matrix
@@ -289,6 +290,41 @@ Source: [[Spec: Data Licensing and Attribution|Spec-Data-Licensing-and-Attributi
 | LIC-010 | Requirements | Lint | CI lint rule | pending |
 | LIC-011 | Requirements | Review | recorded review | pending |
 | LIC-012 | Requirements | Mapping | mapping golden test tagged with the ID | pending |
+
+### Data Model
+
+Source: [[Data Model|Data-Model]]
+
+| ID | Section | Method | Planned evidence | Result |
+|---|---|---|---|---|
+| DM-001 | 7. Requirements | Review | recorded review | pending |
+| DM-002 | 7. Requirements | Contract | contract test tagged with the ID | pending |
+| DM-003 | 7. Requirements | Contract | contract test tagged with the ID | pending |
+| DM-004 | 7. Requirements | Lint | CI lint rule | pending |
+| DM-005 | 7. Requirements | Unit | unit test tagged with the ID | pending |
+| DM-006 | 7. Requirements | Mapping | mapping golden test tagged with the ID | pending |
+| DM-007 | 7. Requirements | Mapping | mapping golden test tagged with the ID | pending |
+| DM-008 | 7. Requirements | Unit | unit test tagged with the ID | pending |
+| DM-009 | 7. Requirements | Review | recorded review | pending |
+| DM-010 | 7. Requirements | Handler | handler test tagged with the ID | pending |
+| DM-011 | 7. Requirements | Contract | contract test tagged with the ID | pending |
+| DM-012 | 7. Requirements | Mapping | mapping golden test tagged with the ID | pending |
+| DM-013 | 7. Requirements | Mapping | mapping golden test tagged with the ID | pending |
+| DM-014 | 7. Requirements | Review | recorded review | pending |
+| DM-015 | 7. Requirements | Load | nightly load scenario tagged with the ID | pending |
+| DM-016 | 7. Requirements | Contract | contract test tagged with the ID | pending |
+| DM-017 | 7. Requirements | Contract | contract test tagged with the ID | pending |
+
+### Data Model: Mapping
+
+Source: [[Data Model: Mapping|Data-Model-Mapping]]
+
+| ID | Section | Method | Planned evidence | Result |
+|---|---|---|---|---|
+| DM-018 | 9. Requirements | Lint | CI lint rule | pending |
+| DM-019 | 9. Requirements | Review | recorded review | pending |
+| DM-020 | 9. Requirements | Unit | unit test tagged with the ID | pending |
+| DM-021 | 9. Requirements | Review | recorded review | pending |
 
 ### Developer Experience
 

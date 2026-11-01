@@ -51,7 +51,7 @@ The platform publishes a versioned set of read-only views (and a few parameteris
 | **Read contract** | the platform | a read-only role, read-only transactions, a role-level statement timeout and connection limit | views shaped for reading, each row carrying its source family and an "as of" time |
 | **Access store** | the API | its own small role with write access to this store only | keys, plans, terms acceptance, audit log, hourly usage |
 
-**Why the platform owns the read contract:** the view definitions refer to internal storage, which must stay private. The API repository receives only a **contract file**: the list of views, columns, types, nullability, code lists and the contract version. No view body and no internal name is in it.
+**Why the platform owns the read contract:** the view definitions refer to internal storage, which must stay private. The API repository receives only a **contract file**: the list of views, columns, types, nullability, code lists and the contract version. No view body and no internal name is in it. What the contract describes, in substance, is the logical read model on [[Data Model|Data-Model]]: entities, fields, keys, code lists and retention classes under neutral names.
 
 **Why the API owns the access store:** keys and plans are the API's own domain. (Whether it lives in the same database cluster or a separate small database is an open owner decision; see [[Project Status|Project-Status]].)
 

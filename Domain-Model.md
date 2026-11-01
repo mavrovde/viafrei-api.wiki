@@ -1,6 +1,6 @@
 # Domain Model
 
-The database is storage. The API mirrors **domains and features**, never tables. There is no one-to-one resource per table or view, and no storage column name ever appears in a public payload. This page describes the model the API speaks.
+The database is storage. The API mirrors **domains and features**, never tables. There is no one-to-one resource per table or view, and no storage column name ever appears in a public payload. This page describes the model the API speaks. The logical read model underneath it, entity by entity and field by field, is the [[Data Model|Data-Model]]; each bounded context below has a data-model page of its own ([[Places|Data-Model-Places]], [[Roads|Data-Model-Roads]], [[Energy|Data-Model-Energy]], [[Parking|Data-Model-Parking]], [[Transit|Data-Model-Transit]], [[Accessibility|Data-Model-Accessibility]], [[Weather|Data-Model-Weather]], [[Provenance|Data-Model-Provenance]]).
 
 ## Bounded contexts
 

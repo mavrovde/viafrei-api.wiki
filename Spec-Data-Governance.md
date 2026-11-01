@@ -1,6 +1,6 @@
 # Spec: Data Governance
 
-Part of the [[Technical Specification|Technical-Specification]]. Requirement prefix: **GOV**. Covers the data the API **itself** holds or emits. The mobility data it serves is governed by [[Spec: Data Licensing and Attribution|Spec-Data-Licensing-and-Attribution]].
+Part of the [[Technical Specification|Technical-Specification]]. Requirement prefix: **GOV**. Covers the data the API **itself** holds or emits. The mobility data it serves is governed by [[Spec: Data Licensing and Attribution|Spec-Data-Licensing-and-Attribution]]; its logical model and retention classes are on [[Data Model|Data-Model]].
 
 ## 1. Classification
 
