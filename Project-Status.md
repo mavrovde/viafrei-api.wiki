@@ -26,7 +26,7 @@ There is **no running ViaFrei API** at this time. Nothing on these pages is a me
 3. **Plans and defaults:** whether there is a free public tier, and the default limits of each plan.
 4. **Deployment timing:** start on the current shared host with a tight memory limit, or wait for a dedicated host.
 5. **The licence matrix:** for each source family, whether it may be served over the API, to which use classes, and with which conditions.
-6. **The public host name**, proposed as `api.viafrei.de` behind the existing edge.
+6. **The public host name**: `api.viafrei.de` is recommended, with the version in the path. See [[API Address|API-Address]].
 
 ## What happens next
 

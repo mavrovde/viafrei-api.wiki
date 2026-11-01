@@ -22,7 +22,7 @@ Defaults are design proposals. Ports shown are generic examples.
 | Key | Default | Bounds | Purpose |
 |---|---|---|---|
 | `server.listen_addr` | `127.0.0.1:8080` | | public listener, behind the TLS edge |
-| `server.public_base_url` | `https://api.viafrei.de` (proposed) | https only | links and the OpenAPI `servers` entry |
+| `server.public_base_url` | `https://api.viafrei.de` (recommended, see [[API Address|API-Address]]) | https only | links and the OpenAPI `servers` entry |
 | `server.trusted_proxies` | empty | CIDR list | whose forwarded-for header is believed |
 | `server.read_header_timeout` / `read_timeout` / `write_timeout` / `idle_timeout` | 2 s / 5 s / 5 s / 60 s | 100 ms – 300 s | |
 | `server.max_header_bytes` / `max_body_bytes` | 16 KiB / 64 KiB | 4 KiB – 1 MiB | |
