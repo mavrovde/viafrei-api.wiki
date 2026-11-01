@@ -45,7 +45,7 @@ flowchart TD
   C -->|yes| T[Read-only transaction:<br/>statement_timeout = remaining]
   T --> Q[Query]
   Q -->|done in time| OK[Answer]
-  Q -->|deadline reached| X[Cancel request sent to PostgreSQL;<br/>connection reused only if clean]
+  Q -->|deadline reached| X[Cancel request sent to PostgreSQL,<br/>connection reused only if clean]
 ```
 
 - The budget starts when the request headers are read and is hard-capped at 2 seconds by configuration validation.

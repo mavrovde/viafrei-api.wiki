@@ -94,11 +94,11 @@ sequenceDiagram
   M->>U: validated query in domain types
   U->>S: port call with request scope
   S->>P: read-only transaction, statement_timeout = remaining budget, query limited to allowed families
-  Note over S,P: deadline reached ⇒ cancel request sent to PostgreSQL; the connection is reused only if clean
+  Note over S,P: deadline reached ⇒ cancel request sent to PostgreSQL, the connection is reused only if clean
   P-->>S: rows
   S-->>U: domain objects + provenance (each row checked against the gate again)
   U-->>M: result
-  M-->>E: JSON + meta, ETag, Cache-Control, RateLimit headers; permit released; usage counted
+  M-->>E: JSON + meta, ETag, Cache-Control, RateLimit headers, permit released, usage counted
 ```
 
 The cheap checks come first. A `304` is answered before admission, so it never takes a database permit.
