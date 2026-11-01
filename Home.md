@@ -4,7 +4,7 @@
 
 ViaFrei already serves that picture to AI assistants through its **MCP server** (see [viafrei.de](https://viafrei.de)). The API is the second door to the same data: a conventional, documented REST interface for developers, applications and businesses that want structured answers instead of a conversation.
 
-> **Status: design phase. Nothing is implemented yet.** The architecture, principles and endpoint plan on these pages are published *before* the code, so anyone can see what we intend to build and hold us to it. The implementation language is still open between **Go** and **Rust**; a benchmark decides. See [[Project Status|Project-Status]].
+> **Status: design phase. Nothing is implemented yet.** The architecture, principles and endpoint plan on these pages are published *before* the code, so anyone can see what we intend to build and hold us to it. The implementation language is still open: **Go** and **Rust** are the preferred candidates and **TypeScript** is compared in full as the third; a benchmark decides. See [[Project Status|Project-Status]].
 
 ## What the API will offer
 
@@ -28,7 +28,7 @@ Every answer names the publisher and licence of the data it contains. See [[Prin
 - [[API Design|API-Design]]: the feature-first endpoint plan, errors, pagination, GeoJSON, versioning and attribution.
 - [[Architecture Overview|Architecture-Overview]]: how a request flows, and how the API stays independent of the platform's storage.
 - [[Technology Evaluation|Technology-Evaluation]]: every technology we considered, with a verdict and a reason.
-- [[Go vs Rust|Go-vs-Rust]] and [[Benchmark Plan|Benchmark-Plan]]: the open stack decision and how it will be made.
+- [[Stack Comparison|Stack-Comparison]] (Go, Rust and TypeScript) and [[Benchmark Plan|Benchmark-Plan]]: the open stack decision and how it will be made. The three designs: [[Architecture: Go|Architecture-Go]], [[Architecture: Rust|Architecture-Rust]], [[Architecture: TypeScript|Architecture-TypeScript]].
 - [[Roadmap|Roadmap]]: the phases, mapped to features. No dates are promised.
 - [[FAQ|FAQ]] and [[Glossary|Glossary]].
 

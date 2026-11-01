@@ -32,7 +32,8 @@
   - [[Design, Docs and Observability|Technology-Design-Docs-Observability]]
 - [[Architecture: Go|Architecture-Go]]
 - [[Architecture: Rust|Architecture-Rust]]
-- [[Go vs Rust|Go-vs-Rust]]
+- [[Architecture: TypeScript|Architecture-TypeScript]]
+- [[Stack Comparison|Stack-Comparison]]
 - [[Benchmark Plan|Benchmark-Plan]]
 
 **Reference**

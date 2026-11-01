@@ -1,6 +1,6 @@
 # Testing and Quality
 
-Every promise on [[Principles|Principles]] has a test that fails when the promise is broken. This page lists the planned test layers and quality gates. They apply to both candidate stacks; tool names per stack are on [[Architecture: Go|Architecture-Go]] and [[Architecture: Rust|Architecture-Rust]].
+Every promise on [[Principles|Principles]] has a test that fails when the promise is broken. This page lists the planned test layers and quality gates. They apply to every candidate stack; tool names per stack are on [[Architecture: Go|Architecture-Go]], [[Architecture: Rust|Architecture-Rust]] and [[Architecture: TypeScript|Architecture-TypeScript]].
 
 A firm rule carried over from the ViaFrei platform: **tests never call a live data provider.** All tests run against fixtures and throwaway databases.
 

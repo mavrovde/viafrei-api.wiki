@@ -135,7 +135,7 @@ Static musl build with thin LTO and stripped symbols, copied into a `scratch` im
 
 ## Relative effort
 
-Estimated roughly a fifth more than the Go design, mostly from compile cycles, the cancellation guard and async ergonomics. See [[Go vs Rust|Go-vs-Rust]].
+Estimated roughly a fifth more than the Go design, mostly from compile cycles, the cancellation guard and async ergonomics. See [[Stack Comparison|Stack-Comparison]].
 
 ## Sources
 

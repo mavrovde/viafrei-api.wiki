@@ -2,7 +2,7 @@
 
 Part of the [[Technology Evaluation|Technology-Evaluation]]. One section per option. Memory figures are **estimates** from public sources and general experience, not measurements of ours.
 
-**Current position:** the owner has restricted the final choice to **Go** or **Rust**. Go (huma v2 on chi, pgx v5) is the recommended candidate; Rust (axum, utoipa, tokio-postgres) is the alternative. A [[benchmark|Benchmark-Plan]] decides. The TypeScript options were evaluated in full and are kept here for transparency.
+**Current position:** three candidates have full designs: **Go** (huma v2 on chi, pgx v5), **Rust** (axum, utoipa, tokio-postgres) and **TypeScript** (Fastify 5, zod v4, `pg`). Go and Rust are the owner's preferred candidates. The three are compared on [[Stack Comparison|Stack-Comparison]], which recommends Go; a [[benchmark|Benchmark-Plan]] decides.
 
 ## Summary
 
@@ -10,8 +10,8 @@ Part of the [[Technology Evaluation|Technology-Evaluation]]. One section per opt
 |---|---|---|---|
 | huma v2 + chi + pgx v5 | Go | **Recommended candidate** | native server-side cancel, OpenAPI 3.1 and RFC 9457 from types, small footprint |
 | axum + utoipa + tokio-postgres | Rust | **Alternative candidate** | smallest footprint and strongest compile-time guarantees; explicit cancellation and slower iteration |
-| Fastify 5 | TypeScript | Viable (evaluated) | best reuse of the platform's tooling; single event loop |
-| Hono | TypeScript | Viable (evaluated) | portable, typed; smaller server middleware set |
+| Fastify 5 + zod v4 + `pg` | TypeScript | **Third candidate** | fastest delivery and one schema for types, validation and OpenAPI; single event loop, larger memory, hand-built server-side cancel |
+| Hono | TypeScript | Viable | portable, typed; smaller server middleware set |
 | NestJS | TypeScript | Rejected | heavy for an API of this size |
 | Express 5 | TypeScript/JS | Rejected | no schema-driven typing |
 | Echo, Gin | Go | Rejected | OpenAPI by comments, not OpenAPI 3.1 from types |
@@ -53,20 +53,20 @@ Part of the [[Technology Evaluation|Technology-Evaluation]]. One section per opt
 - Same trade-offs as axum, but outside the tower ecosystem that the Rust design relies on.
 - **Licence.** MIT or Apache-2.0. **Verdict: Rejected** in favour of axum.
 
-## TypeScript: Fastify 5 (evaluated)
+## TypeScript: Fastify 5 (third candidate)
 
 - **What it is.** A schema-driven Node framework with a plugin system and type providers.
 - **Fit.** Ample throughput; the database is the limit. Same runtime as the ViaFrei platform.
 - **Memory.** Estimated 80–130 MB resident.
 - **Strengths.** Code-first OpenAPI 3.1 via a zod type provider; mature hooks for keys, limits and admission; plugins for ETag, compression, rate limiting and event-loop pressure; reuse of the platform's tooling.
 - **Weaknesses.** A single event loop, so heavy JSON must stay in the database. The node-postgres driver documents its query timeout as a client-side timeout, so real server-side cancellation needs `SET LOCAL statement_timeout` plus an explicit cancel.
-- **Licence.** MIT. **Verdict: Viable (evaluated).** It scored highest on reuse; the owner's decision for Go or Rust supersedes it.
+- **Licence.** MIT. **Verdict: Third candidate.** It scored highest on reuse in the first evaluation; without the reuse weight it ranks third on [[Stack Comparison|Stack-Comparison]]. Details: [[Architecture: TypeScript|Architecture-TypeScript]].
 
-## TypeScript: Hono (evaluated)
+## TypeScript: Hono
 
 - A small Web-Standards framework running on Node, Bun, Deno and edge runtimes; OpenAPI 3.1 via a zod integration.
 - Portable and cleanly typed, but a smaller server-side middleware set and an extra translation layer on Node.
-- **Licence.** MIT. **Verdict: Viable (evaluated)**, second among the TypeScript options.
+- **Licence.** MIT. **Verdict: Viable**, second among the TypeScript options; Fastify's first-party production plugins decide for Fastify (see [[Architecture: TypeScript|Architecture-TypeScript]]).
 
 ## TypeScript: NestJS
 

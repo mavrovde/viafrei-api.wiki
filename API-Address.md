@@ -8,7 +8,7 @@ The public address of ViaFrei API: why it gets its own subdomain, and what that 
 |---|---|
 | **Address** | `https://api.viafrei.de` |
 | **Versioning** | in the path: `https://api.viafrei.de/v1/...` |
-| **Status** | Recommended. Becomes due with the first deployment, after the stack decision ([[Go vs Rust|Go-vs-Rust]]). |
+| **Status** | Recommended. Becomes due with the first deployment, after the stack decision ([[Stack Comparison|Stack-Comparison]]). |
 
 ## Why a subdomain
 

@@ -76,5 +76,6 @@ The budgets live in a file in the repository and are asserted by the benchmark l
 |---|---|---|
 | Go | roughly 25–45 MB | 128 MiB, with the Go memory limit set below it |
 | Rust | roughly 10–30 MB | 64–96 MiB |
+| TypeScript | roughly 60–120 MB | 256 MiB, with V8's old-space limit set below it |
 
 These are estimates from the design (runtime, cache budget, key cache, connections), to be confirmed by the benchmark. See [[Benchmark Plan|Benchmark-Plan]].

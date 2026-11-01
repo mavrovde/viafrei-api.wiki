@@ -130,7 +130,7 @@ Multi-stage build, `CGO_ENABLED=0`, trimmed and stripped, version information in
 
 ## Relative effort
 
-Estimated somewhat less than the Rust design (see [[Go vs Rust|Go-vs-Rust]]); the TypeScript path would have been the fastest because of tooling reuse.
+Estimated somewhat less than the Rust design and close to the TypeScript design, which is faster for the first features and slower for the store adapter's cancellation path. See [[Stack Comparison|Stack-Comparison]].
 
 ## Sources
 

@@ -1,10 +1,10 @@
 # Architecture Overview
 
-This page describes the language-neutral architecture. It applies to both candidate stacks; the stack-specific details are on [[Architecture: Go|Architecture-Go]] and [[Architecture: Rust|Architecture-Rust]].
+This page describes the language-neutral architecture. It applies to all three candidate stacks; the stack-specific details are on [[Architecture: Go|Architecture-Go]], [[Architecture: Rust|Architecture-Rust]] and [[Architecture: TypeScript|Architecture-TypeScript]], compared on [[Stack Comparison|Stack-Comparison]].
 
 ## In one paragraph
 
-viafrei-api is a single, stateless-at-heart service: one static binary in a small container behind the existing TLS edge. It authenticates keys, applies the licence gate, rate limits and priority admission **in-process**, reads the platform's **read contract** through a read-only database role with a hard 2 second deadline, and answers in the domain's own vocabulary. Keys, plans, audit records and usage counters live in a small, separate **access store** that the API owns. There is no gateway, no Redis and no external key service at the start; each can be added later if the scale calls for it (see [[Technology Evaluation|Technology-Evaluation]]).
+viafrei-api is a single, stateless-at-heart service: one binary (in TypeScript, one bundled module on the Node runtime) in a small container behind the existing TLS edge. It authenticates keys, applies the licence gate, rate limits and priority admission **in-process**, reads the platform's **read contract** through a read-only database role with a hard 2 second deadline, and answers in the domain's own vocabulary. Keys, plans, audit records and usage counters live in a small, separate **access store** that the API owns. There is no gateway, no Redis and no external key service at the start; each can be added later if the scale calls for it (see [[Technology Evaluation|Technology-Evaluation]]).
 
 ## Components
 
@@ -39,7 +39,7 @@ The code is organised as a hexagon (ports and adapters):
 | **Runtime** | configuration, admission controller, rate limiter, metering, telemetry, lifecycle | — |
 | **Entry point** | `serve`, `migrate`, `keys`, `usage`, `config`, `openapi`, `version` subcommands | everything |
 
-The reverse direction is forbidden and **enforced by the build** (a lint rule in Go, crate boundaries in Rust). The domain never imports a database driver or an HTTP framework.
+The reverse direction is forbidden and **enforced by the build** (a lint rule in Go, crate boundaries in Rust, a dependency-cruiser rule in TypeScript). The domain never imports a database driver or an HTTP framework.
 
 ## The read contract
 

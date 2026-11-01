@@ -16,7 +16,7 @@ flowchart LR
 
 | Phase | Delivers | Accepted when |
 |---|---|---|
-| **0 Benchmark and decision** | the two benchmark queries and the cancellation check in both candidates; the written decision record; the licence matrix reviewed | the owner approves the stack and the decision record is published |
+| **0 Benchmark and decision** | the two benchmark queries and the cancellation check in all three candidates; the written decision record; the licence matrix reviewed | the owner approves the stack and the decision record is published |
 | **1 Skeleton** | configuration layer with generated reference, `/healthz`, `/readyz`, `/v1/meta`, `/openapi.json`, the container image, CI with security scanning, protected `main`; the read role and the first views on the platform side; the stub-database test harness | tests, lint and static checks green; the image boots and answers `/healthz` with no secret inside; a write through the read role is refused |
 | **2 Contract and version sync** | the contract file and its generator, the version-sync pull request, automated releases | a sync to a given platform version bumps the version, changelog and tag together; `/v1/meta` reports both versions; a mismatch is reported by the platform's deployment check |
 | **3 Keys and licence gate** | the access store, key issue / rotate / revoke, hashed storage, scopes, the licence gate in the query plus the post-check, audit log, log redaction | every refusal path tested; no key in any log; a source a key may not receive is never returned to it |

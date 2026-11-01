@@ -10,8 +10,8 @@ An honest summary of where the project stands. This page is updated whenever the
 | Domain model and endpoint plan | **Drafted**; to be reviewed before implementation |
 | Architecture (language-neutral) | **Drafted** |
 | Technology evaluation | **Done**: every group evaluated, with verdicts |
-| Go and Rust architectures | **Drafted**, side by side |
-| Stack decision | **Pending**: Go recommended, Rust the alternative; the [[Benchmark Plan|Benchmark-Plan]] decides |
+| Go, Rust and TypeScript architectures | **Drafted**, at the same depth, compared on [[Stack Comparison|Stack-Comparison]] |
+| Stack decision | **Pending** among Go, Rust and TypeScript. Go and Rust are the owner's preferred candidates; the comparison recommends Go; the [[Benchmark Plan|Benchmark-Plan]] decides |
 | Benchmark | **Not run yet** |
 | Licence matrix for the API | **Pending review**; until it is signed off, the licence gate denies by default |
 | Code | **None yet** |
@@ -21,7 +21,7 @@ There is **no running ViaFrei API** at this time. Nothing on these pages is a me
 
 ## Open decisions
 
-1. **Language:** Go or Rust (see [[Go vs Rust|Go-vs-Rust]]).
+1. **Language:** Go, Rust or TypeScript. Go and Rust are the preferred candidates; TypeScript is evaluated in full as the third (see [[Stack Comparison|Stack-Comparison]]).
 2. **Where the access store lives:** a separate store in the same database cluster, owned by the API repository (the working assumption), or a separate small database.
 3. **Plans and defaults:** whether there is a free public tier, and the default limits of each plan.
 4. **Deployment timing:** start on the current shared host with a tight memory limit, or wait for a dedicated host.

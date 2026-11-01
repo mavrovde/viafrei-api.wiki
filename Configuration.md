@@ -101,4 +101,6 @@ Defaults are design proposals. Ports shown are generic examples.
 - **Go:** configuration file in YAML; the declaration is the configuration struct with tags; validation by tag rules plus cross-field checks.
 - **Rust:** configuration file in TOML; nested environment keys use a double underscore (`<PREFIX>_DB__POOL_MAX`); the declaration is a constant table checked one-to-one against the configuration struct; one extra key for the number of async worker threads.
 
-The key paths are identical in both, and the generated documentation lists both environment spellings if Rust is chosen.
+- **TypeScript:** configuration file in YAML; the declaration is a zod schema carrying types, defaults, bounds and descriptions; the reference is generated from its JSON Schema.
+
+The key paths are identical in all three, and the generated documentation lists the environment spelling of the chosen stack.

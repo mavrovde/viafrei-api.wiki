@@ -45,14 +45,14 @@ Scores from 1 (poor) to 5 (excellent), multiplied by the weight. These are judge
 ### How to read this table
 
 - The **TypeScript** options score highest mainly because the ViaFrei platform is written in TypeScript, so its tooling, lints and test helpers would carry over. That weight is about reuse, not about the API's own technical quality.
-- The owner has decided that the API will be built in **Go or Rust**. Both are self-contained in a separate public repository with its own CI, which removes most of the reuse advantage. Among the two, **Go is recommended**, with Rust as the alternative. See [[Go vs Rust|Go-vs-Rust]].
-- The TypeScript analysis remains documented here because it was part of the evaluation and explains the trade-off honestly.
+- **Go and Rust are the owner's preferred candidates.** The API lives in a separate public repository with its own CI, which removes most of the reuse advantage this table rewards. TypeScript remains a full candidate with its own design, [[Architecture: TypeScript|Architecture-TypeScript]].
+- The three finalists are compared again, criterion by criterion and without the reuse weight, on [[Stack Comparison|Stack-Comparison]]. There, **Go is recommended**, Rust second and TypeScript third; the sensitivity analysis on that page shows that TypeScript leads only when reuse of the platform's tooling is weighted heavily, as in this table.
 
 ## Group overview
 
 | Group | Recommended | Viable or later | Rejected |
 |---|---|---|---|
-| [[Languages and frameworks|Technology-Languages-and-Frameworks]] | Go: huma v2 on chi with pgx v5 (Rust: axum with utoipa as the alternative candidate) | Fastify and Hono (TypeScript, evaluated) | NestJS, Express, Echo, Gin, actix-web, Spring Boot, Quarkus, Ktor, FastAPI, Django REST framework, ASP.NET Core, Phoenix, Bun, Deno |
+| [[Languages and frameworks|Technology-Languages-and-Frameworks]] | Go: huma v2 on chi with pgx v5 (Rust: axum with utoipa, and TypeScript: Fastify 5 with zod, as the other candidates) | Hono (TypeScript) | NestJS, Express, Echo, Gin, actix-web, Spring Boot, Quarkus, Ktor, FastAPI, Django REST framework, ASP.NET Core, Phoenix, Bun, Deno |
 | [[Database-generated APIs|Technology-Database-Generated-APIs]] | none | PostgREST (internal or bulk use, later); pg_featureserv (OGC endpoint, later) | pg_tileserv (out of scope), Hasura, Supabase, PostGraphile |
 | [[Gateways and key management|Technology-Gateways-and-Key-Management]] | the existing TLS edge as a coarse per-IP guard; keys in the API itself | KrakenD (with several replicas) | Kong OSS, Tyk, APISIX, Zuplo, Unkey, Envoy |
 | [[Rate limiting and queues|Technology-Rate-Limiting-and-Queues]] | in-process token buckets and tier semaphores | PostgreSQL for metering and quotas; Valkey with several replicas | Redis now, NATS, a per-request PostgreSQL bucket |

@@ -36,8 +36,8 @@ All instants are ISO 8601 with an explicit offset, rendered in Europe/Berlin.
 **Will v1 change under me?**
 Within v1 only additive changes are made; ignore fields you do not know. Breaking changes go to a new version with at least six months' notice through `Deprecation` and `Sunset` headers. See [[API Design|API-Design]].
 
-**Why Go or Rust, and not TypeScript like the rest of ViaFrei?**
-TypeScript was evaluated in full and scored well, mostly for reuse of the platform's tooling. The owner decided to build the API, a separate public project with its own CI, in Go or Rust. Both offer a small memory footprint and reliable server-side query cancellation, and the reuse advantage of TypeScript matters less in a self-contained repository. See [[Technology Evaluation|Technology-Evaluation]].
+**Why not simply TypeScript, like the rest of ViaFrei?**
+TypeScript is still a candidate, with a full design of its own ([[Architecture: TypeScript|Architecture-TypeScript]]). Go and Rust are the owner's preferred candidates because they offer a smaller memory footprint and, in Go's case, native server-side query cancellation, and because the reuse advantage of TypeScript matters less in a self-contained repository. The three are compared criterion by criterion on [[Stack Comparison|Stack-Comparison]].
 
 **Why no API gateway or Redis?**
 At the first stage, everything they would do is done exactly and more cheaply inside one process, and a gateway cannot see the database pool that priority admission must protect. Both remain options for a multi-instance stage. See [[Technology: Gateways and Key Management|Technology-Gateways-and-Key-Management]].
