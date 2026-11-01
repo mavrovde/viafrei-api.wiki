@@ -79,6 +79,23 @@ Real attribution texts belong to the production register; tests of the real regi
 
 Every generated set carries a manifest with: generator version, seed, profile, row count per view, per Land and per family, the list of edge cases present, the licence of every input, and a checksum of the output. The coverage check fails if a Land, a family, a licence class or a named edge case is missing. The generator fails closed: an unknown profile, an empty output or a family with zero rows is an error, and the success line prints the counts written (TST-011).
 
+### Implementation in 0.2.0
+
+The generator lives in `internal/fixtures`, and `cmd/fixturegen` runs it ([docs/test-data.md](https://github.com/mavrovde/viafrei-api/blob/main/docs/test-data.md)). Where the first version differs from the design above:
+
+| Design | 0.2.0 |
+|---|---|
+| Germany bounding polygon, real Land borders | The bounding box of Germany, cut into sixteen synthetic Land cells (a 4 x 4 grid) with official-format codes and generated names. |
+| Five families, alpha to epsilon | Seven families. `zeta` (zero) and `eta` (official) are added so that every stored licence category has rows. `epsilon` stores an ordinary licence with an empty list of use classes, which no plan matches. |
+| Edge cases only in `ci` and `benchmark` | Every profile, `tiny` included, plants all 18 named edge cases. The manifest counts each one. |
+| An unknown code in each coded column | One unmapped value (`x_unmapped`) in the main coded column of each domain: event kind, open state, availability, occupancy status, call status, facility status and hazard. |
+| Addresses and points of interest | Not yet. The 0.1 read-contract stub has no such tables. They are added together with the tables. |
+| Maximum lengths of every text column | Not yet. The long compound name is the one long-text case. |
+| Planted forbidden row (SEC-032) | Arrives with the licence post-check. |
+| One generator module per domain page | One file with one function per domain. |
+
+The success line prints the rows, tables, Länder, families and edge cases written, plus the checksum. `seed.sql` carries no transaction statements, so a test can load it inside a transaction and roll it back.
+
 ## 3. Licences of sample data
 
 - All generator inputs (syllable lists, distributions, templates) are our own work and are published under **CC0 1.0**.
