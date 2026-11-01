@@ -25,6 +25,24 @@ flowchart LR
 | **6 Performance** | ETag/`304`, result cache with single-flight, compression, query-plan tests, latency budgets in the pipeline | every endpoint has a budget asserted by the benchmark leg; repeated requests are `304` or cache hits; no sequential scan on time-series data |
 | **7 Docs and first release** | the guide, the rendered reference, a page per error type, executed examples, the first published image, the public API host | every endpoint documented with examples and attribution, examples executed in CI; a release publishes the image and the docs |
 
+## Milestones and planned versions
+
+Each phase is one [GitHub milestone](https://github.com/mavrovde/viafrei-api/milestones) and ends with a release. Until the first public release, versions are **0.x pre-releases** (Semantic Versioning: anything may still change). **From the first public release on, the release version is kept in step with the ViaFrei platform version** ([[Compatibility and Versioning|Spec-Compatibility-and-Versioning]]); the interface path stays `/v1` throughout.
+
+| Version | Milestone | Phase | Issues |
+|---|---|---|---|
+| 0.1.0 | [Stack decision](https://github.com/mavrovde/viafrei-api/milestone/1) | 0 | [#2](https://github.com/mavrovde/viafrei-api/issues/2) |
+| 0.2.0 | [Skeleton and pipeline](https://github.com/mavrovde/viafrei-api/milestone/2) | 1 | [#3](https://github.com/mavrovde/viafrei-api/issues/3), [#5](https://github.com/mavrovde/viafrei-api/issues/5), [#11](https://github.com/mavrovde/viafrei-api/issues/11), [#12](https://github.com/mavrovde/viafrei-api/issues/12) |
+| 0.3.0 | [Contract and version sync](https://github.com/mavrovde/viafrei-api/milestone/3) | 2 | [#6](https://github.com/mavrovde/viafrei-api/issues/6) |
+| 0.4.0 | [Keys and licence gate](https://github.com/mavrovde/viafrei-api/milestone/4) | 3 | [#7](https://github.com/mavrovde/viafrei-api/issues/7) |
+| 0.5.0 | [Limits, tiers and deadlines](https://github.com/mavrovde/viafrei-api/milestone/5) | 4 | [#8](https://github.com/mavrovde/viafrei-api/issues/8) |
+| 0.6.0 | [Feature endpoints](https://github.com/mavrovde/viafrei-api/milestone/6) | 5 | [#10](https://github.com/mavrovde/viafrei-api/issues/10) |
+| 0.7.0 | [Performance](https://github.com/mavrovde/viafrei-api/milestone/7) | 6 | [#9](https://github.com/mavrovde/viafrei-api/issues/9) |
+| platform version at release | [First public release](https://github.com/mavrovde/viafrei-api/milestone/8) | 7 | [#4](https://github.com/mavrovde/viafrei-api/issues/4) |
+| — | [Later](https://github.com/mavrovde/viafrei-api/milestone/9) | not scheduled | — |
+
+A phase may ship more than one patch release (0.2.1, …); a phase is closed when its milestone has no open issue and its acceptance row above is met.
+
 ## Feature order within phase 5 (planned)
 
 1. Places: search, describe a point, addresses, points of interest.

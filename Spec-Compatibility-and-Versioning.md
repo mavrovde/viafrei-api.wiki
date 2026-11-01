@@ -7,7 +7,7 @@ Part of the [[Technical Specification|Technical-Specification]]. Requirement pre
 | Version | Where | Rule |
 |---|---|---|
 | **Interface major** | the path, `/v1` | Changes only with a breaking change |
-| **Release version** | `/v1/meta` `apiVersion`, the OpenAPI `info.version`, image tags, the changelog | Semantic Versioning 2.0.0, kept in step with the platform version ([[Development Process|Development-Process]]) |
+| **Release version** | `/v1/meta` `apiVersion`, the OpenAPI `info.version`, image tags, the changelog | Semantic Versioning 2.0.0: 0.x pre-releases until the first public release ([[Roadmap]]), from then on kept in step with the platform version ([[Development Process|Development-Process]]) |
 
 ## 2. What is breaking
 
