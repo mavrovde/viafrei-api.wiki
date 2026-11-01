@@ -35,7 +35,7 @@ A key belongs to a **plan**. Plans are rows in the access store, so they can be 
 | Plan attribute | Meaning |
 |---|---|
 | Tier | `critical`, `standard` or `bulk`: the priority under load (see [[Rate Limits and Priority|Rate-Limits-and-Priority]]) |
-| Use class | `consumer`, `non-commercial` or `commercial`: matched against each source's licence |
+| Use class | consumer, non-commercial or commercial (wire values `consumer`, `non_commercial`, `commercial`): matched against each source's licence ([[Spec: Authentication and Authorisation|Spec-Authentication-and-Authorisation]]) |
 | Rate and burst | the per-key token bucket |
 | Daily and monthly quota | hard ceilings |
 | History depth | how far back history endpoints may reach |

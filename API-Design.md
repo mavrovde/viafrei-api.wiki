@@ -1,6 +1,6 @@
 # API Design
 
-This page is the public contract we intend to implement: the feature-first endpoint plan, the response shape, errors, pagination, GeoJSON, attribution and versioning. It is a plan; the final list is reviewed before implementation and published as an OpenAPI 3.1 document.
+This page is the public contract we intend to implement: the feature-first endpoint plan, the response shape, errors, pagination, GeoJSON, attribution and versioning. It is a plan; the final list is reviewed before implementation and published as an OpenAPI 3.1 document. The normative, numbered requirements are in the [[Technical Specification|Technical-Specification]], which takes precedence where the two differ.
 
 ## Conventions
 
@@ -10,8 +10,8 @@ This page is the public contract we intend to implement: the feature-first endpo
 | Authentication | `Authorization: Bearer <key>` or `X-API-Key: <key>`; never in the URL |
 | Formats | `application/json` by default; `application/geo+json` on request; errors as `application/problem+json` |
 | Field names | English, camelCase. Enum values are snake_case strings. Ids are opaque and prefixed (for example `pl_…`, `rs_…`, `sp_…`) |
-| Language | `Accept-Language` selects the language of texts; `Content-Language` reports it |
-| Time | ISO 8601 with offset, rendered in Europe/Berlin |
+| Language | The `lang` parameter, else `Accept-Language`, selects the language of texts (default `de`); `Content-Language` reports it ([[Spec: Protocol|Spec-Protocol]] PROT-025) |
+| Time | ISO 8601 instants in UTC with `Z`; where people read them, a `…Local` companion in Europe/Berlin with its offset ([[Spec: Scope, Conventions and References|Spec-Scope-and-Conventions]], ADR-0004) |
 | Unknown fields | Clients must ignore fields they do not know; new fields can appear within v1 |
 
 ## Locations
@@ -20,9 +20,9 @@ Any feature that needs a location accepts one of:
 
 - `at=lat,lon`: a coordinate;
 - `place=<id>`: a place id from the places search;
-- `q=<text>`: a free-text place. An ambiguous text returns `409 ambiguous-place` with the candidates.
+- `q=<text>`: a free-text place. An ambiguous text returns `422 ambiguous-place` with the candidates ([[Spec: Errors|Spec-Errors]], ADR-0003).
 
-"Along" features accept a motorway section (`road=…&direction=…&from=…&to=…`) or a client route (`route=<encoded polyline>`; long routes can use `POST` with the same fields in the body).
+"Along" features accept a motorway section (`road=…&direction=…&from=…&to=…`) or a client route (`route=<encoded polyline>`; long routes can use `POST` with the same fields in the body; `POST` is offered on these long-route operations only, as a safe query, ADR-0005).
 
 ## Endpoint plan (v1)
 
@@ -66,22 +66,23 @@ Each feature that has a counterpart in the MCP server answers the same facts for
       "kind": "roadworks",
       "severity": "lane_closed",
       "position": {"fromKm": 112.4, "toKm": 115.0, "junction": "Ulm-West"},
-      "validity": {"from": "2026-11-01T06:00:00+01:00", "until": "2026-11-14T18:00:00+01:00"},
+      "validity": {"from": "2026-11-01T05:00:00Z", "fromLocal": "2026-11-01T06:00:00+01:00", "until": "2026-11-14T17:00:00Z", "untilLocal": "2026-11-14T18:00:00+01:00"},
       "headline": "…",
       "geometry": {"type": "LineString", "coordinates": ["…"]}
     }]
   },
   "meta": {
-    "asOf": "2026-11-01T14:05:00+01:00",
+    "asOf": "2026-11-01T13:05:00Z",
     "attribution": [{"family": "roads", "text": "…", "licence": "…", "licenceUrl": "…"}],
-    "notes": {"condition": ["…verbatim…"], "purpose": []},
-    "page": {"next": "eyJ2…", "limit": 50},
+    "notes": {"condition": [{"family": "roads", "text": "…verbatim…", "lang": "de"}], "purpose": []},
+    "page": {"limit": 50, "hasMore": true, "nextCursor": "eyJ2…"},
     "requestId": "01JC…"
-  }
+  },
+  "links": {"self": "…", "next": "…"}
 }
 ```
 
-The example is illustrative; values are placeholders.
+The example is illustrative; values are placeholders. The full envelope is specified in [[Spec: Common Envelope|Spec-Common-Envelope]].
 
 ## Attribution
 
@@ -93,7 +94,7 @@ The example is illustrative; values are placeholders.
 ## GeoJSON
 
 - `Accept: application/geo+json` returns an RFC 7946 `FeatureCollection`. The `meta` block is included as a foreign member, so attribution travels with the geometry.
-- `geometry=none|simplified|full` controls geometry detail; coordinates use six decimal places.
+- `geometry=none|point|simplified|full` controls geometry detail; coordinates use six decimal places.
 - Geometry is built in the database, so large shapes cost no application CPU.
 
 ## Pagination
@@ -128,14 +129,17 @@ Each `type` has its own documentation page.
 
 | Status | Types |
 |---|---|
-| 400 | `invalid-parameter` (with `errors[]`), `invalid-cursor`, `window-required`, `window-too-large`, `area-too-large`, `key-in-query` |
+| 400 | `invalid-parameter` (with `errors[]`), `invalid-cursor`, `window-required`, `window-too-large`, `key-in-query` |
 | 401 | `missing-key`, `invalid-key`, `key-expired`, `key-revoked` |
 | 403 | `scope-denied`, `source-not-permitted`, `terms-not-accepted` |
 | 404 | `not-found`, `feature-disabled` |
-| 409 | `ambiguous-place` |
+| 405, 406, 412, 413, 414, 415, 431 | protocol refusals, see [[Spec: Errors|Spec-Errors]] |
+| 422 | `ambiguous-place` (with `candidates[]`), `outside-coverage`, `area-too-large`, `invalid-section` |
 | 429 | `rate-limited`, `quota-exceeded`, `overloaded` (all with `Retry-After`) |
 | 500 | `internal` (never with internal detail; the request id links to the log) |
-| 503 | `deadline-exhausted`, `upstream-unavailable` |
+| 503 | `deadline-exhausted`, `upstream-unavailable`, `not-ready` |
+
+`409` is not used: the API is read-only. `504` comes only from the TLS edge, never from the service. The complete catalogue is in [[Spec: Errors|Spec-Errors]].
 
 ## Rate-limit headers
 

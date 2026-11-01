@@ -37,8 +37,8 @@ flowchart TD
 
 ## Model rules
 
-- **Time:** instants are stored in UTC and rendered in Europe/Berlin with an explicit offset, for example `2026-11-01T14:05:00+01:00`.
-- **Units:** metres for distance, kilowatts for power. Prices are fixed-point values, never floating point.
+- **Time:** instants are stored and sent in UTC (`2026-11-01T13:05:00Z`); where people read them, a `…Local` companion gives the Europe/Berlin rendering with its offset (`2026-11-01T14:05:00+01:00`). See [[Spec: Scope, Conventions and References|Spec-Scope-and-Conventions]] and ADR-0004.
+- **Units:** metres for distance (`distanceM`), kilowatts for power; motorway chainage is the road's own kilometre marking (`fromKm`). Prices are fixed-point decimal strings with a currency, never floating point.
 - **Bounded areas:** every `Area` (radius, bounding box, corridor buffer, route length) has a configured maximum.
 - **Unknown codes are safe:** a storage code the API does not know becomes `kind: other` and increments a metric. A raw storage string is never passed through.
 - **Lamps are computed in the domain:** the green, amber or red summary of a corridor or area is domain logic, tested on its own.

@@ -96,6 +96,49 @@ Defaults are design proposals. Ports shown are generic examples.
 | `admin.enabled` / `listen_addr` / `token` | off / `127.0.0.1:8081` / secret | loopback-only admin listener for the owner console |
 | `docs.enabled` | on | `/docs` and `/openapi.json` |
 
+### Keys added by the technical specification
+
+These keys are required by the [[Technical Specification|Technical-Specification]]; each limit is mapped to its requirement in [[Spec: Configuration Cross-Reference|Spec-Configuration-Cross-Reference]]. Defaults are design proposals.
+
+| Key | Default | Bounds | Purpose |
+|---|---|---|---|
+| `server.max_uri_bytes` | 8 KiB | 2 – 64 KiB | longer request URI is `414` |
+| `http.max_response_bytes` | 8 MiB | 64 KiB – 64 MiB | a larger answer is cut at a page boundary |
+| `http.hsts_max_age` | 1 year | 0 – 2 years | `Strict-Transport-Security` |
+| `geo.default_radius_m` | 5 000 | 1 – `geo.max_radius_m` | default search radius |
+| `geo.coverage_margin_m` | 10 000 | 0 – 50 000 | border margin around Germany |
+| `geo.max_route_km` | 1 500 | 10 – 3 000 | longest accepted client route |
+| `geo.max_vertices` | 5 000 | 100 – 50 000 | vertices per feature with `geometry=full` |
+| `places.max_candidates` | 5 | 1 – 20 | candidates in `422 ambiguous-place` |
+| `places.describe_max_distance_m` | 2 000 | 100 – 10 000 | nearest address and junction search |
+| `freshness.stale_after.<family>` | per family, see [[Spec: Non-Functional Requirements|Spec-Non-Functional-Requirements]] | 1 min – 90 days | sets `stale` and the `data_stale` warning |
+| `deprecation.min_notice` | 183 days | 90 – 730 days | shortest deprecation-to-sunset period |
+| `roads.snap_distance_m` | 500 | 50 – 5 000 | section ends projected onto the road |
+| `roads.ahead_default_km` / `ahead_max_km` | 50 / 300 | 1 – 1 000 | roadworks ahead |
+| `roads.max_lookahead_h` | 168 | 1 – 720 | `active_at` in the future |
+| `roads.ended_retention_h` | 24 | 1 – 168 | an ended situation still answers `200` |
+| `transit.max_stop_radius_m` | 1 000 | 100 – 5 000 | stop search with `near` |
+| `transit.default_window_min` / `max_window_min` | 60 / 240 | 1 – 1 440 | departure window |
+| `transit.max_past_min` / `max_ahead_h` | 30 / 24 | 0 – 240 / 1 – 72 | bounds of `from` |
+| `weather.max_lookahead_h` | 48 | 1 – 168 | `active_at` for warnings |
+| `briefing.default_horizon_min` / `max_horizon_min` | 180 / 720 | 1 – 1 440 | route briefing horizon |
+| `compose.part_deadline` | 1.2 s | 100 ms – < `deadline.request` | per-part deadline of composed answers |
+| `breaker.failure_threshold` / `window` / `open_for` / `half_open_probes` | 5 / 30 s / 15 s / 2 | 1 – 100 / 1 – 300 s / 1 – 300 s / 1 – 10 | storage circuit breaker |
+| `cache.stale_if_error` | 5 min | 0 – 1 h | serve stale while storage is unavailable |
+| `metering.write_timeout` | 1 s | 100 ms – 10 s | flush write deadline |
+| `ratelimit.ip_state_ttl` | 10 min | 1 – 60 min | per-IP limiter state, memory only |
+| `ratelimit.instances` | 1 | 1 – 64 | divides per-key limits without shared state |
+| `tiers.per_key_inflight` | 4 | 1 – pool | permits one key may hold |
+| `auth.revocation_propagation` | 5 s | 1 – 60 s | revocation visible on every instance |
+| `auth.expiry_warning_days` | 14 | 0 – 90 | `key_expiring` warning |
+| `auth.failure_limit` | 10 per minute per address | 1 – 1 000 | authentication failures before `429` |
+| `log.ip6_prefix` | 48 | 32 – 64 | IPv6 truncation in access logs |
+| `log.retention_days` | 7 | 1 – 30 | access-log deletion |
+| `otel.retention_days` | 7 | 1 – 30 | trace deletion |
+| `health.ready_timeout` | 500 ms | 50 ms – 2 s | readiness probe |
+| `governance.keyholder_retention_days` | 30 | 0 – 365 | after key end, then anonymised |
+| `governance.acceptance_retention_days` | 1 095 | 365 – 3 650 | terms acceptance evidence after key end |
+
 ## Stack differences
 
 - **Go:** configuration file in YAML; the declaration is the configuration struct with tags; validation by tag rules plus cross-field checks.

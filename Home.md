@@ -26,6 +26,7 @@ Every answer names the publisher and licence of the data it contains. See [[Prin
 - [[Vision and Goals|Vision-and-Goals]]: why the API exists, who it is for, and what it will never do.
 - [[Principles|Principles]]: the promises we make about licences, privacy, security, reliability and openness.
 - [[API Design|API-Design]]: the feature-first endpoint plan, errors, pagination, GeoJSON, versioning and attribution.
+- [[Technical Specification|Technical-Specification]]: the normative, numbered requirements of the API, from protocol and envelope to operations, with a traceability matrix.
 - [[Architecture Overview|Architecture-Overview]]: how a request flows, and how the API stays independent of the platform's storage.
 - [[Technology Evaluation|Technology-Evaluation]]: every technology we considered, with a verdict and a reason.
 - [[Stack Comparison|Stack-Comparison]] (Go, Rust and TypeScript) and [[Benchmark Plan|Benchmark-Plan]]: the open stack decision and how it will be made. The three designs: [[Architecture: Go|Architecture-Go]], [[Architecture: Rust|Architecture-Rust]], [[Architecture: TypeScript|Architecture-TypeScript]].

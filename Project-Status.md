@@ -13,6 +13,7 @@ An honest summary of where the project stands. This page is updated whenever the
 | Go, Rust and TypeScript architectures | **Drafted**, at the same depth, compared on [[Stack Comparison|Stack-Comparison]] |
 | Stack decision | **Pending** among Go, Rust and TypeScript. Go and Rust are the owner's preferred candidates; the comparison recommends Go; the [[Benchmark Plan|Benchmark-Plan]] decides |
 | Benchmark | **Not run yet** |
+| Technical specification | **Drafted** (revision 1): [[Technical Specification|Technical-Specification]], with open questions for the owner |
 | Licence matrix for the API | **Pending review**; until it is signed off, the licence gate denies by default |
 | Code | **None yet** |
 | Public endpoint | **None yet** |

@@ -31,7 +31,7 @@ Higher tiers are served first. If your request cannot be served in time, you get
 Yes, and you should. Responses carry `ETag` and `Cache-Control`; send `If-None-Match` and you will get a cheap `304` when nothing changed. A `304` still counts toward your quota, but it is fast.
 
 **What time zone are times in?**
-All instants are ISO 8601 with an explicit offset, rendered in Europe/Berlin.
+All instants are ISO 8601 in UTC (`Z`). Where people read them, a `…Local` companion field carries the Europe/Berlin rendering with its offset ([[Spec: Scope, Conventions and References|Spec-Scope-and-Conventions]]).
 
 **Will v1 change under me?**
 Within v1 only additive changes are made; ignore fields you do not know. Breaking changes go to a new version with at least six months' notice through `Deprecation` and `Sunset` headers. See [[API Design|API-Design]].
