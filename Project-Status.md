@@ -1,0 +1,33 @@
+# Project Status
+
+An honest summary of where the project stands. This page is updated whenever the state changes.
+
+## Today
+
+| Area | State |
+|---|---|
+| Vision, principles, scope | **Written** (these pages) |
+| Domain model and endpoint plan | **Drafted**; to be reviewed before implementation |
+| Architecture (language-neutral) | **Drafted** |
+| Technology evaluation | **Done**: every group evaluated, with verdicts |
+| Go and Rust architectures | **Drafted**, side by side |
+| Stack decision | **Pending**: Go recommended, Rust the alternative; the [[Benchmark Plan|Benchmark-Plan]] decides |
+| Benchmark | **Not run yet** |
+| Licence matrix for the API | **Pending review**; until it is signed off, the licence gate denies by default |
+| Code | **None yet** |
+| Public endpoint | **None yet** |
+
+There is **no running ViaFrei API** at this time. Nothing on these pages is a measurement of one. ViaFrei's data is available today through its MCP server for AI assistants and on [viafrei.de](https://viafrei.de).
+
+## Open decisions
+
+1. **Language:** Go or Rust (see [[Go vs Rust|Go-vs-Rust]]).
+2. **Where the access store lives:** a separate store in the same database cluster, owned by the API repository (the working assumption), or a separate small database.
+3. **Plans and defaults:** whether there is a free public tier, and the default limits of each plan.
+4. **Deployment timing:** start on the current shared host with a tight memory limit, or wait for a dedicated host.
+5. **The licence matrix:** for each source family, whether it may be served over the API, to which use classes, and with which conditions.
+6. **The public host name**, proposed as `api.viafrei.de` behind the existing edge.
+
+## What happens next
+
+Phase 0 on the [[Roadmap|Roadmap]]: run the benchmark, publish the decision record, review the licence matrix. Then the skeleton.

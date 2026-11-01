@@ -1,0 +1,1 @@
+ViaFrei API: a public, keyed, read-only REST API to live German mobility data. Design phase; nothing on these pages is a measurement of a running service. Data on [viafrei.de](https://viafrei.de) and in every API answer is attributed to its publishers under their licences.
