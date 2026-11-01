@@ -36,7 +36,7 @@ All four operations accept **near** (`at`/`place`/`q` with `radius_m`) or **alon
           "observedAtLocal": "2026-11-01T13:51:00+01:00"
         }
       ],
-      "sourceFamily": "energy.fuel_prices"
+      "sourceFamily": "energy.fuel"
     }
   ]
 }
