@@ -39,6 +39,7 @@ flowchart LR
 | REL-002 | Each release MUST publish release notes and a `CHANGELOG.md` section in Keep a Changelog 1.1.0 form (Added, Changed, Deprecated, Removed, Fixed, Security), listing every interface change with its requirement ids. | Lint |
 | REL-003 | Each release MUST publish, under the same version: the image digest, the SBOM, the provenance, the OpenAPI document and the documentation build. | Ops |
 | REL-004 | The same image digest MUST be promoted from staging to production; nothing is rebuilt between environments (Twelve-Factor V, build, release, run). | Ops |
+| REL-015 | A release tag and every published image MUST come from a commit on which the required CI checks (unit and handler tests, integration tests, the coverage gate) completed with success; the publishing workflow MUST verify this itself before it tags, signs or pushes, and a missing, queued, running or failed check MUST be a refusal. | Lint |
 
 ## 4. Progressive delivery and rollback
 

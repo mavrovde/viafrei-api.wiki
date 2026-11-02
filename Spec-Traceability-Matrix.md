@@ -11,7 +11,7 @@ Architecture decisions (ADR-0001 onward) are records, not requirements, and are 
 | LCY | 8 |
 | ADR | 5 |
 | SEC | 24 |
-| REL | 14 |
+| REL | 15 |
 | ENV | 29 |
 | VER | 9 |
 | CFG | 8 |
@@ -70,7 +70,7 @@ Architecture decisions (ADR-0001 onward) are records, not requirements, and are 
 | TST | 22 |
 | THR | 20 |
 | TM | 3 |
-| **Total** | **532** |
+| **Total** | **533** |
 
 | Method | Requirements |
 |---|---|
@@ -79,7 +79,7 @@ Architecture decisions (ADR-0001 onward) are records, not requirements, and are 
 | Unit | 58 |
 | Ops | 52 |
 | Contract | 49 |
-| Lint | 41 |
+| Lint | 42 |
 | Security | 30 |
 | Scenario | 26 |
 | Threat | 20 |
@@ -191,6 +191,7 @@ Source: [[Spec: CI/CD and Release|Spec-CI-CD-and-Release]]
 | REL-012 | 5. Feature flags | Handler | Component integration | Functional | handler test tagged with the ID | pending |
 | REL-013 | 6. Delivery metrics (DORA) | Ops | Acceptance | Operational | operational evidence in the release | pending |
 | REL-014 | 6. Delivery metrics (DORA) | Ops | Acceptance | Operational | operational evidence in the release | pending |
+| REL-015 | 3. Versions, notes and changelog | Lint | Static | Static analysis | CI lint rule | pending |
 
 ### Common Envelope
 
