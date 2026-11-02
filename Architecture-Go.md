@@ -110,7 +110,7 @@ The configuration struct **is** the declaration: tags carry the key, default, bo
 
 - testcontainers-go with PostGIS for mapping, role, cancellation and query-plan tests; httptest and humatest for handlers; libopenapi-validator on every recorded response; Schemathesis against the booted container.
 - Native `go test -fuzz` for cursors, keys, polylines, parameters and the YAML loader.
-- `go test -race -shuffle=on`; coverage gate excluding generated code.
+- `go test -race -shuffle=on`; `-coverpkg=./...` in the unit and integration runs, and a boot smoke (`go build -cover`, `GOCOVERDIR`, `go tool covdata textfmt`) for every `main`; the three profiles are merged by `internal/testkit/covergate`, which fails any package below 100 % (TST-001). Branches that cannot fail by construction go through `internal/invariant` (`Must`, `Check`) instead of an unreachable error return.
 - golangci-lint, govulncheck, CodeQL for Go.
 - release-please with the Go release type.
 

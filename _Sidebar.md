@@ -82,6 +82,8 @@
 
 **Engineering**
 - [[Development Process|Development-Process]]
+  - [[Container and Deployment|Container-and-Deployment]]
+  - [[Release Process|Release-Process]]
 - [[Contributing|Contributing]]
 
 **Technology choice**

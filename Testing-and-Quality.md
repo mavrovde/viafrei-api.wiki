@@ -24,7 +24,7 @@ A firm rule carried over from the ViaFrei platform: **tests never call a live da
 | Fuzzing | parsers for cursors, keys, polylines, location and field parameters, the configuration loader | no panics; round-trip and tamper-refusal invariants | a short run per pull request, a long run nightly |
 | Load | k6 with the budget file; the overload scenario | latency budgets; tier protection; `429` with `Retry-After` | see [[Benchmark Plan|Benchmark-Plan]] |
 
-**Coverage gate:** at least 85 % overall, generated code excluded, reported on every pull request.
+**Coverage gate:** 100 % of statements in every package of every layer (TST-001), from the unit, integration and boot-smoke profiles merged; generated code only through a named exclusion file with reasons; reported per package on every pull request.
 
 ## MCP parity in detail
 

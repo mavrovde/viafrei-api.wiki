@@ -1,6 +1,6 @@
 # Roadmap
 
-The work is planned in phases. Each phase ends with its acceptance tests green. **No dates are promised**: phases are delivered in order, and the next starts when the previous one is accepted. Current position: [[Project Status|Project-Status]].
+The work is planned in phases. Each phase ends with its acceptance tests green. **No dates are promised**: phases are delivered in order, and the next starts when the previous one is accepted. Current position: [[Project Status|Project-Status]] (phase 0 decided Go; phase 1, milestone 0.2.0, is in review).
 
 ```mermaid
 flowchart LR

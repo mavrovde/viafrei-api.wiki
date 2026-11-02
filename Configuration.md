@@ -141,7 +141,7 @@ These keys are required by the [[Technical Specification|Technical-Specification
 
 ## Stack differences
 
-- **Go:** configuration file in YAML; the declaration is the configuration struct with tags; validation by tag rules plus cross-field checks.
+- **Go (the chosen stack, ADR-0001):** configuration file in YAML; environment prefix `VFAPI_` (for example `VFAPI_DB_POOL_MAX`); the declaration is the configuration struct with tags carrying the default, bounds and description; validation by tag rules plus cross-field checks; `viafrei-api config docs` generates the reference (`docs/configuration.md` in the repository) and CI fails when it is stale. Implemented in 0.2.0 for the keys the skeleton uses, `http.hsts_max_age` among them.
 - **Rust:** configuration file in TOML; nested environment keys use a double underscore (`<PREFIX>_DB__POOL_MAX`); the declaration is a constant table checked one-to-one against the configuration struct; one extra key for the number of async worker threads.
 
 - **TypeScript:** configuration file in YAML; the declaration is a zod schema carrying types, defaults, bounds and descriptions; the reference is generated from its JSON Schema.

@@ -300,8 +300,7 @@ All are **design targets** set before any code exists.
 
 | Measure | Target | Source |
 |---|---|---|
-| Line coverage, overall | ≥ 85 % | TST-001 |
-| Line coverage, domain, access and admission | ≥ 95 % | TST-001 |
+| Statement coverage, every package of every layer | 100 % | TST-001 (owner rule, 2026-11-02) |
 | Branch coverage, licence gate and admission | ≥ 90 % | design target of this page |
 | Mutation score, changed domain, access and admission code per pull request | ≥ 80 % | TST-002 |
 | Mutation score, overall per minor release | ≥ 70 % | TST-002 |
@@ -310,7 +309,7 @@ All are **design targets** set before any code exists.
 | Configuration keys with a behaviour test | 100 % | CFG-006 |
 | Automated MUST rows in scope with a passing test | 100 % | TEST-002 |
 
-Generated code is excluded from coverage. A quarantined test does not count (TST-008).
+Coverage is measured over three merged profiles: the unit and handler run, the integration run against a throwaway PostGIS container (which reaches the repositories and the generated queries) and a boot smoke that builds every command with coverage instrumentation and runs it once (which reaches `main`). Generated code may be left out only through the repository's named exclusion file, `test/coverage-exclusions.txt`, one reason per entry; a stale or reasonless entry fails the gate. A quarantined test does not count (TST-008). Implemented in 0.2.0 as the CI job **Coverage gate (100 % per package)**, whose merged profile is also the one SonarCloud reads.
 
 ## 6. Flaky-test policy
 

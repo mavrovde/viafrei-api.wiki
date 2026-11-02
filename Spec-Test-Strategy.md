@@ -54,7 +54,7 @@ flowchart TB
 
 | ID | Requirement | Verification |
 |---|---|---|
-| TST-001 | Line coverage MUST be at least 85 % overall and 95 % for domain, access and admission code; generated code is excluded. | Lint |
+| TST-001 | Statement coverage MUST be 100 % in every package of every layer (domain, application, HTTP adapters and middleware, repositories, configuration, commands and the test kit), measured over the merged unit, integration and boot-smoke profiles. Generated code MAY be excluded only through a named exclusion file with a reason per entry; a stale or reasonless entry fails the gate. (Owner rule, 2026-11-02; it replaces the earlier 85 % overall and 95 % for domain, access and admission code.) | Lint |
 | TST-002 | Mutation score MUST be at least 80 % on changed domain, access and admission code per pull request, and at least 70 % overall per minor release. | Lint |
 | TST-003 | Every bug fix MUST add a test that fails without the fix. | Review |
 | TST-004 | Tests MUST be deterministic: no wall-clock dependency (an injectable clock), no network, no shared mutable state between tests, a fixed random seed printed on failure. | Review |

@@ -26,6 +26,26 @@ viafrei-api is developed in the open with the full, normal GitHub process. This 
 
 All third-party actions are pinned by commit SHA, and Dependabot updates the pins.
 
+### As implemented in 0.2.0
+
+The Go implementation (ADR-0001) runs these jobs in `.github/workflows/ci.yml` on every pull request and push to `main`; every job is bounded by a timeout and nothing is retried (TST-017):
+
+| Job | What it checks |
+|---|---|
+| Lint | golangci-lint (with gosec, errorlint, depguard), actionlint with shellcheck |
+| Unit and handler tests | `go test -race -shuffle=on -coverpkg=./...` |
+| Integration tests (PostGIS) | the store, the read role and cancellation against a throwaway PostGIS container (testcontainers) |
+| Coverage gate (100 % per package) | the unit, integration and boot-smoke profiles merged; any package below 100 % fails (TST-001) |
+| Generated files are current | sqlc code, the configuration reference and the OpenAPI document |
+| OpenAPI lint and breaking changes | Spectral and oasdiff against the base |
+| govulncheck | reachable vulnerabilities in the module and the standard library |
+| Image | Hadolint, the multi-architecture build, `/healthz` of the built image, Trivy |
+| Compose smoke | the local stack with Schemathesis against the running API |
+| SonarCloud analysis | quality gate over the merged coverage profile |
+| Requirement report | every automated MUST row in the milestone's scope has a passing test ([[Testing Strategy|Testing-Strategy]]) |
+
+`.github/workflows/security.yml` runs on every pull request and weekly: CodeQL, Semgrep, gitleaks over the history, OSV-Scanner, Trivy over the repository, Snyk, dependency review, a dependency-licence check, Checkov over the Dockerfile and workflows, and an OWASP ZAP baseline scan against the compose stack. Scorecard runs weekly. A job that needs a secret the run does not have fails and names the secret. Releases: [[Release Process|Release-Process]]; the image: [[Container and Deployment|Container-and-Deployment]].
+
 ## Security scanning
 
 | Tool | When |
@@ -34,11 +54,13 @@ All third-party actions are pinned by commit SHA, and Dependabot updates the pin
 | Dependency review | every pull request; fails on high severity or a disallowed licence |
 | Dependabot | weekly grouped version updates, plus security updates |
 | Secret scanning with push protection | always, including a custom pattern for ViaFrei key prefixes |
-| Container image scan (Grype) | every release; fails on critical findings |
+| Container image scan (Trivy) | every pull request and every release; fails on high or critical findings |
 | OpenSSF Scorecard | weekly |
 | Private vulnerability reporting | always available to reporters |
 
 ## Releases
+
+The flow as implemented is on [[Release Process|Release-Process]].
 
 - **release-please** reads Conventional Commits on `main` and maintains a release pull request with the changelog.
 - Merging it creates the semantic-version tag and the GitHub Release.

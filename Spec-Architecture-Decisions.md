@@ -57,7 +57,7 @@ How we will know the decision holds (a test, a benchmark, a metric) and when it 
 
 | ADR | Title | Status | Date |
 |---|---|---|---|
-| ADR-0001 | Implementation stack for viafrei-api | **proposed** | 2026-11-01 |
+| ADR-0001 | Implementation stack for viafrei-api: Go | **accepted** | 2026-11-01 |
 | ADR-0002 | Path-based major versioning at `api.viafrei.de` | accepted (as the recommendation on [[API Address|API-Address]]) | 2026-11-01 |
 | ADR-0003 | Ambiguous place answered with `422`, not `409` | proposed | 2026-11-01 |
 | ADR-0004 | Instants in UTC with a Europe/Berlin local rendering field | proposed | 2026-11-01 |
@@ -67,7 +67,7 @@ ADR-0003 to ADR-0005 record the choices this specification makes where earlier p
 
 ## 4. ADR-0001: Implementation stack for viafrei-api
 
-- **Status:** proposed
+- **Status:** accepted (Go)
 - **Date:** 2026-11-01
 - **Deciders:** the owner, on the evidence of the benchmark
 - **Requirements affected:** NFR-PERF-001, NFR-PERF-002, NFR-PERF-003, RATE-017, NFR-PORT-001, NFR-MAINT-001
@@ -84,7 +84,7 @@ The service must enforce a hard 2 s deadline with storage-side cancellation, pro
 
 ### Decision
 
-Not yet taken. The [[Stack Comparison|Stack-Comparison]] recommends Go; the decision rule on [[Benchmark Plan|Benchmark-Plan]] decides. This ADR becomes *accepted* with the chosen option when the owner approves the benchmark result.
+**Go**, chosen by the owner on 2026-11-01 as the [[Stack Comparison|Stack-Comparison]] recommends. The implementation follows [[Architecture: Go|Architecture-Go]] from milestone 0.2.0 on. The benchmark on [[Benchmark Plan|Benchmark-Plan]] remains the validation below; if Go fails it, this ADR is superseded rather than edited.
 
 ### Consequences
 
