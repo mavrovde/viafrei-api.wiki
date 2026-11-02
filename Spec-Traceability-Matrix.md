@@ -66,11 +66,11 @@ Architecture decisions (ADR-0001 onward) are records, not requirements, and are 
 | RISK | 14 |
 | CONV | 13 |
 | DM | 21 |
-| SSC | 18 |
+| SSC | 19 |
 | TST | 22 |
 | THR | 20 |
 | TM | 3 |
-| **Total** | **533** |
+| **Total** | **534** |
 
 | Method | Requirements |
 |---|---|
@@ -79,7 +79,7 @@ Architecture decisions (ADR-0001 onward) are records, not requirements, and are 
 | Unit | 58 |
 | Ops | 52 |
 | Contract | 49 |
-| Lint | 42 |
+| Lint | 43 |
 | Security | 30 |
 | Scenario | 26 |
 | Threat | 20 |
@@ -810,6 +810,7 @@ Source: [[Spec: Secure SDLC and Supply Chain|Spec-Secure-SDLC-and-Supply-Chain]]
 | SSC-016 | 4. Secrets and vulnerabilities | Docs | System | Documentation | documentation check in the release | pending |
 | SSC-017 | 4. Secrets and vulnerabilities | Security | Non-functional system | Security | security test tagged with the ID | pending |
 | SSC-018 | 4. Secrets and vulnerabilities | Review | Static | Review | recorded review | pending |
+| SSC-019 | 3. Build, artefacts and provenance | Lint | Static | Static analysis | CI lint rule | pending |
 
 ### Test Strategy
 

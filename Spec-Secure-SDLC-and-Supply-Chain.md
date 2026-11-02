@@ -8,7 +8,7 @@ Part of the [[Technical Specification|Technical-Specification]]. Requirement pre
 |---|---|---|
 | PO, Prepare the organisation | PO.1 security requirements | This specification: SEC, NFR-SEC, NFR-PRIV, THR |
 | | PO.3 toolchains | Pinned CI actions, reproducible builds (SSC-005, SSC-006) |
-| | PO.5 secure environments | Protected default branch, least-privilege CI tokens (SSC-010) |
+| | PO.5 secure environments | Protected default branch, least-privilege CI tokens (SSC-010), a local stack published on loopback only (SSC-019) |
 | PS, Protect the software | PS.1 protect code | Branch protection, signed commits on release tags (SSC-011) |
 | | PS.2 verify integrity | Signed images, provenance (SSC-007, SSC-008) |
 | | PS.3 archive releases | Every release keeps its image digest, SBOM, provenance and OpenAPI document (SSC-009) |
@@ -41,6 +41,7 @@ Part of the [[Technical Specification|Technical-Specification]]. Requirement pre
 | SSC-010 | CI tokens MUST have least privilege per job (read-only by default, write only where publishing); no long-lived cloud or registry credential MAY be stored where short-lived federation is available. | Review |
 | SSC-011 | The default branch MUST be protected (required checks, required review, no force push, linear history); release tags MUST be protected from deletion and rewrite. | Ops |
 | SSC-012 | The repository MUST keep an OpenSSF Scorecard of at least 7.0, checked weekly. | Ops |
+| SSC-019 | A local container stack or helper script MUST publish a port only on a loopback address by default, and the database MUST NOT publish a port at all, so a developer machine exposes nothing to its network without an explicit override. | Lint |
 
 ## 4. Secrets and vulnerabilities
 

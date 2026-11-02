@@ -74,7 +74,7 @@ Already covered by existing issues: the benchmark harness ([#2](https://github.c
 | Item | Content |
 |---|---|
 | Scope | service skeleton, configuration layer, service endpoints, image, CI with every static and security gate, the requirement report |
-| Features to test | FR-SVC-003, FR-SVC-004, FR-SVC-005; CFG-001 to CFG-007; NFR-SEC-004 (read-only role); NFR-PORT-001, NFR-PORT-002; SSC-001, SSC-005, SSC-013, SSC-014, SSC-017; DEV-020, DEV-021; TST-006, TST-010, TST-011, TST-017; TEST-001, TEST-002 |
+| Features to test | FR-SVC-003, FR-SVC-004, FR-SVC-005; CFG-001 to CFG-007; NFR-SEC-004 (read-only role); NFR-PORT-001, NFR-PORT-002; SSC-001, SSC-005, SSC-013, SSC-014, SSC-017, SSC-019; DEV-020, DEV-021; TST-006, TST-010, TST-011, TST-017; TEST-001, TEST-002 |
 | Approach | unit and handler tests for the service endpoints; integration test of the read-only role (a write refused); configuration tests per key; end-to-end smoke of the image; the pipeline itself tested by planted faults: a lint error, a failing test, a breaking OpenAPI change, a leaked test key in a log, a planted secret, a vulnerable dependency, an injection pattern |
 | Entry criteria | ADR-0001 accepted |
 | Exit criteria | every planted fault turns the pull request red (TST-006); the image boots, answers `/healthz` and holds no secret; the requirement report runs and fails closed; outbound network denied in CI test jobs |
