@@ -62,25 +62,32 @@ These are the checks that meet SSC-003, SSC-005, SSC-010, SSC-012, SSC-014 and S
 |---|---|---|---|
 | Quality gate, coverage, duplication, hotspots | SonarCloud (CI-based analysis with the merged Go coverage profile) | the quality gate of the project (check `SonarCloud Code Analysis`) | no (SonarCloud's own check) |
 | SAST | CodeQL for Go, `security-extended` queries | an alert at error level | yes |
-| SAST | Semgrep 1.181.0 with `p/golang`, `p/owasp-top-ten`, `p/secrets`, `p/dockerfile`, `p/github-actions` | any finding | yes |
 | SAST in the linter | golangci-lint 2.15.0 with gosec | any finding | no (log) |
 | Secrets | GitHub secret scanning with push protection; gitleaks 8.30.1 over the whole history | a detected secret (redacted in the log and the report) | gitleaks: yes |
 | Dependencies | Snyk Open Source (CLI 1.1308.1, checksum verified) | high or critical | yes |
-| Dependencies | OSV-Scanner 2.7.0 | an advisory against `go.mod` whose vulnerable code is called (its Go call analysis; uncalled ones are listed in code scanning and do not fail) | yes |
 | Dependencies, reachable code | govulncheck 1.9.0 | a vulnerable function that is called | yes |
 | Dependencies, new in a pull request | GitHub dependency review | a high advisory, or a licence outside the SSC-003 allow-list | no (pull request comment) |
 | Dependencies, updates | Dependabot version and security updates | (opens pull requests) | alerts are in the Security tab |
 | Licences | go-licenses 2.0.1 over every module | a licence outside the SSC-003 allow-list | no (report artifact) |
-| Repository | Trivy 0.76.0 `fs` (vulnerabilities, secrets) | HIGH or CRITICAL with a fix | yes |
 | Image | Trivy 0.76.0 `image` on the built image | HIGH or CRITICAL with a fix | yes |
-| Image | Snyk Container on the built image | high or critical | yes |
 | Dockerfile | Hadolint 2.15.1 | a warning or worse | yes |
-| Dockerfile, workflows | Checkov 3.3.29 (`dockerfile`, `github_actions`, `secrets`) | any failed check | yes |
 | Workflows, scripts | actionlint 1.7.7 with shellcheck | any finding | no (log) |
 | OpenAPI document | Spectral 6.17.0 with the ruleset of [[Spec: API Lifecycle and Governance|Spec-API-Lifecycle-and-Governance]] | a warning or worse | yes |
 | OpenAPI changes | oasdiff 1.34.0 against the base branch and the last released document | a breaking change | no (log) |
 | API fuzzing | Schemathesis against the compose stack | a failed property | no (log) |
 | DAST | OWASP ZAP API scan, driven by the service's OpenAPI document, against the API container of the compose stack only, on every pull request, on `main` and weekly | a rule at FAIL level; warnings are in the report artifact | yes (converted from the ZAP report, located on the OpenAPI document) |
 | Posture | OpenSSF Scorecard, `main` and weekly | (score; target 7.0, SSC-012) | yes |
+
+**One tool per kind of check** (owner decision, 2026-11-08). A second tool that reports the same class of finding is not run: it doubles every finding and spends the run on repeated work. The test that holds the SARIF uploads to the set above fails on an upload under any other category.
+
+| Kind of check | Kept | Removed, and why |
+|---|---|---|
+| SAST | CodeQL `security-extended`, with gosec in the linter | Semgrep: its Go and OWASP rulesets cover classes CodeQL and gosec already report; its secrets, Dockerfile and workflow rulesets repeat gitleaks, Hadolint and actionlint |
+| Dependency vulnerabilities | govulncheck (reachable code) and Snyk Open Source (a required check, the whole dependency graph) | OSV-Scanner and Trivy `fs`: the same advisories over the same `go.mod` |
+| Container image | Trivy `image` | Snyk Container: the same advisories, and a second metered test per run |
+| Secrets | push protection (new pushes) and gitleaks (the whole history, which push protection does not scan) | the Trivy `fs` and Checkov secret scanners |
+| Dockerfile | Hadolint | Checkov's Dockerfile framework |
+| Workflows | actionlint with shellcheck, and the workflow conformance tests (pinned actions, least privilege, timeouts) | Checkov's GitHub Actions framework |
+| DAST | OWASP ZAP and Schemathesis | none: ZAP tests security rules, Schemathesis the contract of every operation |
 
 No DAST job reaches production: ZAP and Schemathesis are pinned to the API container of a compose stack started inside the job, with synthetic fixtures (TST-010). Each scanner was proved once to turn a pull request red, on a throwaway branch with a planted vulnerable dependency, a planted secret and a planted SQL injection pattern.

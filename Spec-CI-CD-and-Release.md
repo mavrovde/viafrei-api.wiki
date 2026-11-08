@@ -80,7 +80,8 @@ Branch protection on `main` requires a pull request, linear history and resolved
 | Workflow | Required checks |
 |---|---|
 | CI | `Lint`, `Unit and handler tests`, `Integration tests (PostGIS)`, `Coverage gate (100 % per package)`, `Generated files are current`, `OpenAPI lint and breaking changes`, `govulncheck`, `Image (build, lint, scan, healthz)`, `Compose smoke (Schemathesis)`, `SonarCloud analysis`, `Requirement report` |
-| Security | `CodeQL (Go)`, `Semgrep`, `Secrets in history (gitleaks)`, `OSV-Scanner`, `Trivy (repository)`, `Snyk (dependencies)`, `Dependency review`, `Dependency licences`, `Checkov (Dockerfile, workflows)`, `DAST (OWASP ZAP against the compose stack)` |
+| Security | `CodeQL (Go)`, `Secrets in history (gitleaks)`, `Snyk (dependencies)`, `Dependency review`, `Dependency licences`, `DAST (OWASP ZAP against the compose stack)` |
+| (removed) | `Semgrep`, `OSV-Scanner`, `Trivy (repository)` and `Checkov (Dockerfile, workflows)` left the required set with the one-tool-per-check decision of 2026-11-08 ([[Spec: Secure SDLC and Supply Chain|Spec-Secure-SDLC-and-Supply-Chain]]); a repository admin removes them from branch protection |
 | SonarCloud | `SonarCloud Code Analysis` |
 
 The required approving-review count is 0: every pull request is opened from a maintainer's account, so a count of 1 would make the other maintainer's approval mandatory on each one. The review is the maintainer's verdict comment on the pull request's head commit ([[Development Process|Development-Process]]). Each check was proved once to turn a pull request red, on a throwaway branch with a planted lint error, a failing test and a breaking OpenAPI change.

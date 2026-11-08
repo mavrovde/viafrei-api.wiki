@@ -107,12 +107,12 @@ Tools and thresholds are owned by [issue #12](https://github.com/mavrovde/viafre
 
 | Category | Examples | When | Blocks |
 |---|---|---|---|
-| SAST | CodeQL, Semgrep, SonarCloud | every pull request, weekly on main | high or critical |
+| SAST | CodeQL, SonarCloud | every pull request, weekly on main | high or critical |
 | Secret scanning | push protection, gitleaks | always | any finding |
-| Dependencies | Dependabot, Snyk, OSV-Scanner, dependency review with licence policy | every pull request, weekly | high or critical; disallowed licence (SSC-003) |
-| Container | Trivy or Grype, Snyk Container, Hadolint | every pull request, release | critical |
+| Dependencies | Dependabot, govulncheck, Snyk, dependency review with licence policy | every pull request, weekly | high or critical; disallowed licence (SSC-003) |
+| Container | Trivy, Hadolint | every pull request, release | critical |
 | DAST | OWASP ZAP baseline per pull request, full scan weekly, against a CI-started instance | per pull request and weekly | high |
 | Schema-driven fuzzing | Schemathesis | per pull request, long run nightly | any `5xx` or schema violation |
 | Repository | OpenSSF Scorecard | weekly | below 7.0 (SSC-012) |
 
-Each scan fails closed: a scan that read zero files, zero dependencies or zero endpoints is a failure (TST-011). Remediation deadlines are those of SSC-015.
+One tool per kind of check: a second tool reporting the same class of finding is not added ([[Spec: Secure SDLC and Supply Chain|Spec-Secure-SDLC-and-Supply-Chain]]). Each scan fails closed: a scan that read zero files, zero dependencies or zero endpoints is a failure (TST-011). Remediation deadlines are those of SSC-015.

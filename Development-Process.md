@@ -44,7 +44,7 @@ The Go implementation (ADR-0001) runs these jobs in `.github/workflows/ci.yml` o
 | SonarCloud analysis | quality gate over the merged coverage profile |
 | Requirement report | every automated MUST row in the milestone's scope has a passing test ([[Testing Strategy|Testing-Strategy]]) |
 
-`.github/workflows/security.yml` runs on every pull request, on `main` and weekly: CodeQL, Semgrep, gitleaks over the history, OSV-Scanner, Trivy over the repository, Snyk, dependency review, a dependency-licence check, Checkov over the Dockerfile and workflows, and an OWASP ZAP API scan against the compose stack. The CI `Image` job adds Hadolint, Trivy and Snyk Container on the built image. Every scanner that can write SARIF uploads it to code scanning; the tools and thresholds are on [[Spec: Secure SDLC and Supply Chain|Spec-Secure-SDLC-and-Supply-Chain]]. Scorecard runs on `main` and weekly. A job that needs a secret the run does not have fails and names the secret. Releases: [[Release Process|Release-Process]]; the image: [[Container and Deployment|Container-and-Deployment]].
+`.github/workflows/security.yml` runs on every pull request, on `main` and weekly: CodeQL, gitleaks over the history, Snyk, dependency review, a dependency-licence check, and an OWASP ZAP API scan against the compose stack. CI adds govulncheck, and the `Image` job Hadolint and Trivy on the built image. One tool per kind of check: a second tool reporting the same class of finding is not run. Every scanner that can write SARIF uploads it to code scanning; the tools and thresholds are on [[Spec: Secure SDLC and Supply Chain|Spec-Secure-SDLC-and-Supply-Chain]]. Scorecard runs on `main` and weekly. A job that needs a secret the run does not have fails and names the secret. Releases: [[Release Process|Release-Process]]; the image: [[Container and Deployment|Container-and-Deployment]].
 
 ## Security scanning
 
@@ -71,7 +71,7 @@ The flow as implemented is on [[Release Process|Release-Process]].
 ## Documentation
 
 - A getting-started guide (obtain a key, make a first call), concept pages (attribution, errors, limits, tiers, versioning), a page per error type, and the OpenAPI reference rendered with Scalar.
-- Published to GitHub Pages from `main` on every release.
+- Published to GitHub Pages from `main` on every release, at <https://mavrovde.github.io/viafrei-api/>: the release workflow's `pages` job builds the site from the tag (`scripts/docs-build.sh`) and reads it back until it serves that version. Today the site holds the guide (the README and the configuration, container and security-check pages) and the OpenAPI reference, rendered by Redocly into one self-contained page (no script is loaded from elsewhere when it is read); the getting-started and concept pages above join it as they are written.
 - Examples are executed in CI against fixtures; the configuration reference is generated from code.
 
 ## Nightly and weekly
