@@ -1,6 +1,6 @@
 # Spec: Service Endpoints
 
-Part of the [[Technical Specification|Technical-Specification]]. Requirement prefix: **FR-SVC**. These operations need no key, are not metered against a quota, and are subject to the per-IP limit only (RATE-001).
+Part of the [[Technical Specification|Technical-Specification]]. Requirement prefix: **FR-SVC**. These operations, except the presenting key (section 5), need no key, are not metered against a quota, and are subject to the per-IP limit only (RATE-001).
 
 ## 1. Source register
 
@@ -73,6 +73,12 @@ Health answers are unversioned, MUST NOT carry versions, hostnames, addresses or
 | `/openapi.json` | `302` to the newest stable major's document |
 | `/docs` | The rendered reference and guide ([[Spec: Developer Experience|Spec-Developer-Experience]]) |
 | `/problems/{type}` | One documentation page per problem type ([[Spec: Errors|Spec-Errors]]) |
+
+## 5. The presenting key
+
+`GET /v1/key` · operationId `getKey` · needs a key, no scope
+
+The key that made the request: its id, plan, use class, expiry, and the source families the licence gate lets it receive, each with its attribution ([[Spec: Authentication and Authorisation|Spec-Authentication-and-Authorisation]], [[Spec: Data Licensing and Attribution|Spec-Data-Licensing-and-Attribution]]). During the last `auth.expiry_warning_days` before expiry, `meta.warnings` carries `key_expiring`. It never returns the secret, the stored MAC or the client address. It answers the refusals of a keyed operation (`401 missing-key`, `invalid-key`, `key-expired`, `key-revoked`, `429 rate-limited`), and `404 feature-disabled` on an instance without an access store.
 
 ## Requirements
 
