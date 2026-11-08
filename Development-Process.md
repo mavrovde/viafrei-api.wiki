@@ -44,7 +44,7 @@ The Go implementation (ADR-0001) runs these jobs in `.github/workflows/ci.yml` o
 | SonarCloud analysis | quality gate over the merged coverage profile |
 | Requirement report | every automated MUST row in the milestone's scope has a passing test ([[Testing Strategy|Testing-Strategy]]) |
 
-`.github/workflows/security.yml` runs on every pull request and weekly: CodeQL, Semgrep, gitleaks over the history, OSV-Scanner, Trivy over the repository, Snyk, dependency review, a dependency-licence check, Checkov over the Dockerfile and workflows, and an OWASP ZAP baseline scan against the compose stack. Scorecard runs weekly. A job that needs a secret the run does not have fails and names the secret. Releases: [[Release Process|Release-Process]]; the image: [[Container and Deployment|Container-and-Deployment]].
+`.github/workflows/security.yml` runs on every pull request, on `main` and weekly: CodeQL, Semgrep, gitleaks over the history, OSV-Scanner, Trivy over the repository, Snyk, dependency review, a dependency-licence check, Checkov over the Dockerfile and workflows, and an OWASP ZAP API scan against the compose stack. The CI `Image` job adds Hadolint, Trivy and Snyk Container on the built image. Every scanner that can write SARIF uploads it to code scanning; the tools and thresholds are on [[Spec: Secure SDLC and Supply Chain|Spec-Secure-SDLC-and-Supply-Chain]]. Scorecard runs on `main` and weekly. A job that needs a secret the run does not have fails and names the secret. Releases: [[Release Process|Release-Process]]; the image: [[Container and Deployment|Container-and-Deployment]].
 
 ## Security scanning
 

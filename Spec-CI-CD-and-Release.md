@@ -72,3 +72,17 @@ flowchart LR
 |---|---|---|
 | REL-013 | The four DORA metrics MUST be computed from the deployment record and incident log and reviewed at each minor release. | Ops |
 | REL-014 | CI time to a green pull request SHOULD stay under 15 minutes with a warm cache. | Ops |
+
+## 7. Required checks and the release pull request
+
+Branch protection on `main` requires a pull request, linear history and resolved conversations, refuses force pushes and deletion, binds administrators, and requires the branch to be up to date with `main` and these checks to pass:
+
+| Workflow | Required checks |
+|---|---|
+| CI | `Lint`, `Unit and handler tests`, `Integration tests (PostGIS)`, `Coverage gate (100 % per package)`, `Generated files are current`, `OpenAPI lint and breaking changes`, `govulncheck`, `Image (build, lint, scan, healthz)`, `Compose smoke (Schemathesis)`, `SonarCloud analysis`, `Requirement report` |
+| Security | `CodeQL (Go)`, `Semgrep`, `Secrets in history (gitleaks)`, `OSV-Scanner`, `Trivy (repository)`, `Snyk (dependencies)`, `Dependency review`, `Dependency licences`, `Checkov (Dockerfile, workflows)`, `DAST (OWASP ZAP against the compose stack)` |
+| SonarCloud | `SonarCloud Code Analysis` |
+
+The required approving-review count is 0: every pull request is opened from a maintainer's account, so a count of 1 would make the other maintainer's approval mandatory on each one. The review is the maintainer's verdict comment on the pull request's head commit ([[Development Process|Development-Process]]). Each check was proved once to turn a pull request red, on a throwaway branch with a planted lint error, a failing test and a breaking OpenAPI change.
+
+**The release pull request.** After CI passes on a push to `main`, release-please opens or updates the release pull request with the built-in workflow token (the repository allows GitHub Actions to create pull requests; no personal token is used). A push made with that token starts no pull-request workflow, so the same job dispatches CI and Security on the release branch; their check runs land on the pull request's head commit, where branch protection reads them. Merging the release pull request makes release-please write a draft release; the tag job then creates the annotated tag only after the CI gate of REL-015 has passed on the release commit.
