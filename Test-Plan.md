@@ -171,5 +171,5 @@ Already covered by existing issues: the benchmark harness ([#2](https://github.c
 | Deliverables | conformance claim, requirement report, security and performance results, completion report, release notes |
 | Environment | CI ephemeral, test stack, staging; production is not tested, only observed after deployment |
 | Risks | documentation examples drifting (mitigated by execution in CI); unresolved SHOULD deviations (recorded in the release notes) |
-| Suspension and resumption | suspend the release on any failed staging gate; resume after a fix forward and a fresh staging run |
+| Suspension and resumption | suspend the release on any failed staging gate; resume after a fix forward and a fresh staging run. The staging image is already a published release, so a failed acceptance is answered by yanking it and cutting a new patch release |
 | Issues | [#4](https://github.com/mavrovde/viafrei-api/issues/4), [#20](https://github.com/mavrovde/viafrei-api/issues/20) |

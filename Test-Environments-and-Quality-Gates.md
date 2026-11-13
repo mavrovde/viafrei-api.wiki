@@ -56,6 +56,8 @@ flowchart TB
   WK -.->|open issues block the next release| RL
 ```
 
+Staging runs the published image of a confirmed release, so a failed release acceptance is answered by yanking that release and cutting a new patch, never by replacing the image.
+
 Text description of the diagram: pre-commit hooks run on the developer machine; the pull-request and main gates run in CI ephemeral environments; nightly and weekly runs use the test stack; a release tag starts the release gate on staging, and open issues from nightly or weekly runs block the next release.
 
 ## 3. Gate definitions

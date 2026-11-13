@@ -28,7 +28,7 @@ flowchart TD
 - **Tags are annotated, never moved, never deleted.** `release.yml` refuses a lightweight or malformed tag. A tag ruleset (documented in `docs/RELEASING.md`, applied by a repository admin) blocks creation, update and deletion of `v*` tags by anyone but admins and the release workflow.
 - **The draft comes first.** release-please writes a draft release, which creates no tag; the workflow then creates the tag itself, so a tag never exists without the run that publishes it.
 - **The OpenAPI diff is on every release page**, against the previous release, so a breaking change is visible even where the version rules allow it.
-- **Images exist for confirmed releases only.** `release.yml` refuses a tag with any suffix and a tag that differs from `version.txt`; a push to `main` publishes no image. The image tags are `X.Y.Z`, `X.Y` and `latest`.
+- **Images exist for confirmed releases only.** `release.yml` refuses a tag with any suffix, a tag that differs from `version.txt`, and a tag that is not on the commit that set `version.txt` (the release commit); a push to `main` publishes no image. The tag ruleset also refuses any `v*` tag name but `vX.Y.Z`, and its bypass actors (repository admins and the release workflow) are the trust boundary. The image tags are `X.Y.Z`, `X.Y` and `latest`.
 - **Release candidates publish nothing**: no image and no release page. To try one, build it locally from its commit.
 
 ## When something goes wrong
@@ -36,7 +36,7 @@ flowchart TD
 | Situation | What happens |
 |---|---|
 | A release is broken | **Rollback** by redeploying the previous release's digest; the fix ships as a new patch. No tag is moved. |
-| A fix cannot wait for `main` | **Hotfix** branch from the tag, reviewed pull request, a maintainer tags the patch on it, and the fix is merged back to `main` with the manifest updated. |
+| A fix cannot wait for `main` | **Hotfix** branch from the tag; its first reviewed pull request brings the current `release.yml` from `main` (a tag push runs the workflow of the tagged commit); the fix lands in a reviewed pull request; another reviewed pull request bumps `version.txt` and the changelog to the patch version; a maintainer tags that commit; the fix is merged back to `main` with the manifest updated. |
 | A release must be withdrawn | **Yank**: the release page is titled `[YANKED]` with the reason and the replacement; the moving tags are pointed back at a good image; a security reason gets an advisory. The release is never deleted. |
 
 ## What a release needs
