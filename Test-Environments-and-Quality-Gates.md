@@ -9,7 +9,7 @@ Where tests run, what each environment may contain, and which checks run and blo
 | Local | development; every functional level | on demand | generator `tiny` and `ci` profiles in a throwaway PostGIS | generated per run | developer's choice, but tests deny egress |
 | CI ephemeral | every pull-request and main gate up to end to end | created per job, destroyed on every exit path | `ci` profile | generated per run | outbound denied after dependency install |
 | Test stack | performance, resilience, chaos, DAST full scan | created per nightly or weekly run | `benchmark` profile | generated per run | isolated from production traffic |
-| Staging | release-candidate acceptance; the same image digest that production will run | per release candidate | production-shaped fixture set | `vf_test_` | as production, but separate |
+| Staging | release acceptance; the same image digest that production will run | per confirmed release | production-shaped fixture set | `vf_test_` | as production, but separate |
 | Sandbox | client trials, not a test environment of ours | with each release | fixtures | `vf_test_` issued to clients | public |
 | Production | **never a test target**; observed by its own SLOs only | — | the read contract | `vf_live_` | public |
 

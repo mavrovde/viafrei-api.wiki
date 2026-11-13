@@ -8,7 +8,6 @@ How a version of ViaFrei API gets from a merged pull request to a signed, verifi
 flowchart TD
   PR[Pull request with a Conventional Commit title] --> CI{CI green and reviewed}
   CI -->|squash merge| MAIN[Push to main]
-  MAIN --> EDGE[image.yml publishes edge and sha tags, signed]
   MAIN --> RP[release-please opens or updates the release pull request]
   RP --> RPR[Release pull request: version.txt, manifest and CHANGELOG section]
   RPR -->|a maintainer merges it| DRAFT[release-please writes a draft release, no tag yet]
@@ -29,7 +28,8 @@ flowchart TD
 - **Tags are annotated, never moved, never deleted.** `release.yml` refuses a lightweight or malformed tag. A tag ruleset (documented in `docs/RELEASING.md`, applied by a repository admin) blocks creation, update and deletion of `v*` tags by anyone but admins and the release workflow.
 - **The draft comes first.** release-please writes a draft release, which creates no tag; the workflow then creates the tag itself, so a tag never exists without the run that publishes it.
 - **The OpenAPI diff is on every release page**, against the previous release, so a breaking change is visible even where the version rules allow it.
-- **Release candidates** are tagged by hand (`vX.Y.Z-rc.N`) on a commit of `main`; they get their own image tag and never `X.Y` or `latest`, and are never promoted by re-tagging.
+- **Images exist for confirmed releases only.** `release.yml` refuses a tag with any suffix and a tag that differs from `version.txt`; a push to `main` publishes no image. The image tags are `X.Y.Z`, `X.Y` and `latest`.
+- **Release candidates publish nothing**: no image and no release page. To try one, build it locally from its commit.
 
 ## When something goes wrong
 

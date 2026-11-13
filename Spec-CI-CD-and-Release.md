@@ -27,7 +27,7 @@ flowchart LR
 | CI | checks | fixtures | generated | per push |
 | Dev | integration of `main` | fixtures | `vf_test_` | each merge |
 | Test stack | performance, resilience, chaos and full DAST runs, isolated from production | the `benchmark` fixture profile | generated per run | per nightly or weekly run |
-| Staging | release candidate, production-shaped | a production-shaped fixture set, never live production data unless the licence review allows it | `vf_test_` | each release tag |
+| Staging | the confirmed release's digest, production-shaped | a production-shaped fixture set, never live production data unless the licence review allows it | `vf_test_` | each confirmed release |
 | Sandbox | public test instance for clients | fixtures | `vf_test_` issued to clients | with each release |
 | Production | the public API | the read contract | `vf_live_` | after staging gates |
 
@@ -39,7 +39,7 @@ flowchart LR
 | REL-002 | Each release MUST publish release notes and a `CHANGELOG.md` section in Keep a Changelog 1.1.0 form (Added, Changed, Deprecated, Removed, Fixed, Security), listing every interface change with its requirement ids. | Lint |
 | REL-003 | Each release MUST publish, under the same version: the image digest, the SBOM, the provenance, the OpenAPI document and the documentation build. | Ops |
 | REL-004 | The same image digest MUST be promoted from staging to production; nothing is rebuilt between environments (Twelve-Factor V, build, release, run). | Ops |
-| REL-015 | A release tag and every published image MUST come from a commit on which the required CI checks (unit and handler tests, integration tests, the coverage gate) completed with success; the publishing workflow MUST verify this itself before it tags, signs or pushes, and a missing, queued, running or failed check MUST be a refusal. | Lint |
+| REL-015 | A release tag and every published image MUST come from a commit on which the required CI checks (unit and handler tests, integration tests, the coverage gate) completed with success; the publishing workflow MUST verify this itself before it tags, signs or pushes, and a missing, queued, running or failed check MUST be a refusal. Images MUST be published for confirmed releases only (an annotated `vX.Y.Z` tag equal to `version.txt`, never re-tagged); a push to `main` and a release candidate MUST publish none. | Lint |
 
 ## 4. Progressive delivery and rollback
 

@@ -19,22 +19,21 @@ Resource limits for one instance are design targets until the benchmark measures
 
 ## Tags and digests
 
+Images are published for **confirmed releases only**: an annotated `vX.Y.Z` tag that equals `version.txt`, on a commit from `main` (or a reviewed hotfix branch) whose required CI checks completed with success. A tag is never re-pushed. A push to `main` and a release candidate publish no image; CI still builds, scans and smoke-tests every commit's image without pushing it.
+
 | Tag | Set by | Moves |
 |---|---|---|
-| `X.Y.Z` | a release tag | never |
-| `X.Y` | a release tag | to the newest patch of that minor |
-| `latest` | a final release (not a candidate) that is the highest version | to the newest release |
-| `X.Y.Z-rc.N` | a release-candidate tag | never |
-| `sha-<12 hex>` | every push to `main` and every release | never |
-| `edge` | every push to `main` | to the newest `main` |
+| `X.Y.Z` | a confirmed release | never |
+| `X.Y` | a confirmed release | to the newest patch of that minor |
+| `latest` | a confirmed release that is the highest version | to the newest release |
 
 **Deployments reference digests, never tags.** A rollback is a redeploy of an earlier digest ([[Release Process|Release-Process]]).
 
 ## Supply chain
 
-Every image built from `main` or a release tag is:
+Every published image is:
 
-- **signed** with cosign, keyless, with the GitHub OIDC identity of the publishing workflow (`image.yml` for `main`, `release.yml` for tags)
+- **signed** with cosign, keyless, with the GitHub OIDC identity of the one publishing workflow, `release.yml`
 - **attested** with SLSA build provenance and an SPDX SBOM
 - **scanned** by Trivy (HIGH and CRITICAL fail) and linted by Hadolint before it is pushed
 

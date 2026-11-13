@@ -92,7 +92,7 @@ Text description of the diagram: static testing comes first; dynamic testing the
 | Contract | the document and the behaviour cannot drift; the API and MCP agree | the running service against the OpenAPI document; parity bundle | OpenAPI document, rows with method Contract and Parity | maintainers | every push; long runs nightly | zero conformance failures; 100 % parity |
 | System (end to end) | the built image works as shipped | the image started from its release configuration against a fixture database | user journeys on [[Spec: Developer Experience|Spec-Developer-Experience]] | maintainers | pull request smoke; full set on main | all journeys pass; image boots without secrets |
 | Non-functional system | budgets, resilience and security hold under load and faults | the image on the test stack | NFR, RATE, QAS rows | maintainers | nightly, weekly, release | all budgets met; no request past 2 s |
-| Acceptance | the release conforms to its specification revision | the release candidate on staging | TEST-010, TEST-011 | owner | each release | conformance claim recorded; completion report published |
+| Acceptance | the release conforms to its specification revision | the confirmed release's digest on staging | TEST-010, TEST-011 | owner | each release | conformance claim recorded; completion report published |
 
 ## 4. Test types
 
@@ -185,7 +185,7 @@ Detailed on [[Contract and Schema Testing|Contract-and-Schema-Testing]].
 | Scope | the image, a fixture database, generated test keys |
 | Tooling | a container runtime and a scripted HTTP client; the contract validator stays on |
 | Owner | maintainers |
-| When | smoke on every pull request; full set on main and on each release candidate |
+| When | smoke on every pull request; full set on main and on each release tag before it publishes |
 | Exit | all journeys pass; no secret in the image (scan); `/healthz` and `/readyz` per FR-SVC-004 |
 
 ### 4.9 Security tests
@@ -337,7 +337,7 @@ Summary; details on [[Test Environments and Quality Gates|Test-Environments-and-
 | Local | development, all functional levels | generator `tiny` and `ci` profiles in a throwaway database |
 | CI ephemeral | every gate up to end to end; created and destroyed per run | generator `ci` profile |
 | Test stack | performance, resilience, DAST; isolated from production | generator `benchmark` profile |
-| Staging | release candidate acceptance (REL pipeline) | production-shaped fixture set |
+| Staging | release acceptance on the published digest (REL pipeline) | production-shaped fixture set |
 
 **The production API is never a test target.** Load, chaos, fuzzing and DAST runners refuse any target not on the test-environment allow-list. Production is observed only through its own telemetry and SLOs ([[Spec: Operations|Spec-Operations]]), which are operations, not tests.
 

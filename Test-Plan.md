@@ -166,7 +166,7 @@ Already covered by existing issues: the benchmark harness ([#2](https://github.c
 | Scope | documentation, the published image, the public API host; full regression; release acceptance and the first conformance claim |
 | Features to test | TEST-008, TEST-010, TEST-011, TEST-012; QAS-001; REL-001 to REL-009; SSC-007 to SSC-009; NFR-A11Y-001, NFR-A11Y-002; DX rows; QAS-INT-01, QAS-INT-02 |
 | Approach | full regression of all levels; security acceptance (OWASP API Top 10 cases per operation, full DAST of staging, header and TLS checks); executed documentation examples; accessibility checks plus a manual pass; a usability check of the getting-started guide; image signature and provenance verified at deploy |
-| Entry criteria | 0.7.0 exit met; licence matrix signed off (LIC-009); staging deployed from the release candidate digest |
+| Entry criteria | 0.7.0 exit met; licence matrix signed off (LIC-009); staging deployed from the confirmed release's digest (a release candidate publishes no image) |
 | Exit criteria | every QAS scenario has an automated test or operational measurement; all release gates green on staging; no open S1 or S2; the conformance claim names the specification revision |
 | Deliverables | conformance claim, requirement report, security and performance results, completion report, release notes |
 | Environment | CI ephemeral, test stack, staging; production is not tested, only observed after deployment |
