@@ -25,10 +25,10 @@ flowchart TD
 ## Rules
 
 - **Versions come from commit titles.** `fix:` is a patch; `feat:` is a minor; a breaking change (`!` or a `BREAKING CHANGE:` footer) is a minor before 1.0.0 and a major after. Every 0.x and every candidate is a GitHub pre-release.
-- **Tags are annotated, never moved, never deleted.** `release.yml` refuses a lightweight or malformed tag. A tag ruleset (documented in `docs/RELEASING.md`, applied by a repository admin) blocks creation, update and deletion of `v*` tags by anyone but admins and the release workflow.
+- **Tags are annotated, never moved, never deleted.** `release.yml` refuses a lightweight or malformed tag. Two live tag rulesets (their JSON is in `docs/RELEASING.md`) apply. One refuses to create or move a `v*` tag with any suffix (`-…`, `+…`), for everyone, with no bypass. The other refuses to move or delete any `v*` tag, with repository admins as the only bypass.
 - **The draft comes first.** release-please writes a draft release, which creates no tag; the workflow then creates the tag itself, so a tag never exists without the run that publishes it.
 - **The OpenAPI diff is on every release page**, against the previous release, so a breaking change is visible even where the version rules allow it.
-- **Images exist for confirmed releases only.** `release.yml` refuses a tag with any suffix, a tag that differs from `version.txt`, and a tag that is not on the commit that set `version.txt` (the release commit); a push to `main` publishes no image. The tag ruleset also refuses any `v*` tag name but `vX.Y.Z`, and its bypass actors (repository admins and the release workflow) are the trust boundary. The image tags are `X.Y.Z`, `X.Y` and `latest`.
+- **Images exist for confirmed releases only.** `release.yml` refuses a tag with any suffix, a tag that differs from `version.txt`, and a tag that is not on the commit that set `version.txt` (the release commit); a push to `main` publishes no image. GitHub refused two further rules here. A tag-name pattern rule needs an Enterprise plan; the suffix ruleset and `release.yml`'s own refusals cover that. A creation restriction would also block release-please's tag, because a personal-account repository cannot list the Actions app as a bypass actor. So review of the release commit and the collaborators' trust are the boundary for who creates a plain `vX.Y.Z` tag. The image tags are `X.Y.Z`, `X.Y` and `latest`.
 - **Release candidates publish nothing**: no image and no release page. To try one, build it locally from its commit.
 
 ## When something goes wrong
