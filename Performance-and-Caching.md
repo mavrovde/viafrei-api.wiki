@@ -1,6 +1,6 @@
 # Performance and Caching
 
-Answers must be fast and cheap on a shared host. This page lists the design targets and the mechanisms that meet them. **All figures here are design targets to be asserted by tests, not measurements.**
+Answers must be fast and cheap within a small memory and connection budget. This page lists the design targets and the mechanisms that meet them. **All figures here are design targets to be asserted by tests, not measurements.**
 
 ## Design targets
 

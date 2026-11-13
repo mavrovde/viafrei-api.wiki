@@ -54,8 +54,8 @@ Part of the [[Technology Evaluation|Technology-Evaluation]]. The standards the A
 ## Prometheus and Grafana
 
 - A metrics time-series database and dashboards.
-- New monitoring containers are not justified on a shared host at the first stage; the API exposes `/metrics` on loopback and writes hourly usage to its own store, and the platform's existing operator console shows it.
-- **Licence.** Apache-2.0 (Prometheus), AGPL-3.0 (Grafana). **Verdict: Rejected as new containers now**; revisit on a dedicated host.
+- New monitoring containers are not justified at the first stage; the API exposes `/metrics` on loopback and writes hourly usage to its own store, and ViaFrei's operator dashboards show it.
+- **Licence.** Apache-2.0 (Prometheus), AGPL-3.0 (Grafana). **Verdict: Rejected as new containers now**; revisit at a later stage.
 
 ## Standards adopted
 

@@ -41,7 +41,7 @@ The implementation language is the one open decision. Three complete designs exi
 | Steady state with a 16 MiB result cache | 25–45 MB | 10–30 MB | 60–120 MB |
 | Sensible container limit | 128 MiB | 64–96 MiB | 256 MiB |
 
-- **Verdict: Rust**, then Go; TypeScript needs roughly three times Go's memory. On a shared host with a design budget of "well under 200 MB" (see [[Technology Evaluation|Technology-Evaluation]]) all three fit, TypeScript with the least slack.
+- **Verdict: Rust**, then Go; TypeScript needs roughly three times Go's memory. With a design budget of "well under 200 MB" (see [[Technology Evaluation|Technology-Evaluation]]) all three fit, TypeScript with the least slack.
 
 ### 4. Startup time and image size
 
@@ -143,7 +143,7 @@ This is the criterion the 2 second rule makes decisive, so the exact mechanism i
 
 - **Go and Rust:** small images, small memory, one binary; cheap to run and to scale out.
 - **TypeScript:** roughly three times the memory per instance, a larger image, and more frequent dependency updates to review.
-- **Verdict: Go and Rust tie.** At the start, on a shared host, the difference is memory headroom rather than money.
+- **Verdict: Go and Rust tie.** At the start, with a tight memory limit, the difference is memory headroom rather than money.
 
 ### 16. Long-term risks
 
@@ -254,7 +254,7 @@ app.withTypeProvider<ZodTypeProvider>().get("/v1/motorways/:road/conditions", {
 |---|---|---|
 | Server-side cancellation and deadline | 3 | the 2 second rule and a shared database make a leaked query the worst failure |
 | Tail latency under load | 2 | budgets exist, but the database dominates latency |
-| Memory per process | 2 | the first deployment shares a host |
+| Memory per process | 2 | the first deployment runs with a tight memory limit |
 | Startup and image | 1 | affects restarts, not steady operation |
 | Driver quality and pooling | 2 | every request goes through it |
 | Type safety and correctness | 3 | the mapping tables and the licence gate must be total and right |
@@ -306,12 +306,12 @@ How the ranking moves when one concern is weighted higher (totals recomputed wit
 What flips the result:
 
 - **Go → Rust:** in the "memory and correctness first" scenario, the gap is 6 points. If the benchmark lowers Go by one point on tail latency **and** on memory (what failing check 2 or check 4 would mean), Go drops to 149 and Rust leads with 150. Rust wins when memory and correctness dominate **and** Go's collector proves uncomfortable under the limit.
-- **Go → TypeScript:** no single re-weighting does it. TypeScript leads only if the evaluation counts reuse of the platform's existing gates and helpers heavily (as the earlier [[Technology Evaluation|Technology-Evaluation]] did, when the API was assumed to live beside the platform) **and** its cancellation helper proves as reliable as pgx's in the benchmark. In a self-contained repository with its own CI, most of that reuse disappears.
+- **Go → TypeScript:** no single re-weighting does it. TypeScript leads only if the evaluation counts reuse of the platform's existing gates and helpers heavily (as the earlier [[Technology Evaluation|Technology-Evaluation]] did) **and** its cancellation helper proves as reliable as pgx's in the benchmark. In a self-contained repository with its own CI, most of that reuse disappears.
 - **Rust ↔ TypeScript:** TypeScript passes Rust whenever delivery speed or reuse is weighted up; Rust passes TypeScript whenever memory, latency or correctness is.
 
 ## Recommendation
 
-**Go**, within the owner's preferred candidates and across every weighting tested above. It is the only stack with native server-side cancellation, it has a mature code-first OpenAPI 3.1 and RFC 9457 stack, the smallest dependency surface, fast builds, and a footprint small enough for a shared host.
+**Go**, within the owner's preferred candidates and across every weighting tested above. It is the only stack with native server-side cancellation, it has a mature code-first OpenAPI 3.1 and RFC 9457 stack, the smallest dependency surface, fast builds, and a footprint small enough for a tight memory limit.
 
 Conditions:
 

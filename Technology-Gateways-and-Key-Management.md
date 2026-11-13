@@ -6,7 +6,7 @@ Part of the [[Technology Evaluation|Technology-Evaluation]]. Should keys, limits
 
 At the first stage, **keys, limits, tiers and the licence gate live in the API process**, and the existing TLS edge in front of it adds only a coarse per-IP ceiling and body-size limits. Reasons:
 
-- A gateway adds a container, its own configuration language and its own memory on a shared host, and still knows nothing about licences.
+- A gateway adds a container, its own configuration language and its own memory, and still knows nothing about licences.
 - Priority admission must sit next to the database pool to work; a gateway cannot see the pool.
 - Key handling for this API (hashed keys, scopes, expiry, rotation, revocation, audit) is a few hundred lines of well-tested code.
 - No third party should hold key-holder data.
@@ -69,7 +69,7 @@ At the first stage, **keys, limits, tiers and the licence gate live in the API p
 ## Unkey
 
 - An open-source key and rate-limit service, managed or self-hosted.
-- Self-hosting needs MySQL, Redis, ClickHouse and a vault service: far too heavy for a shared host. The managed version places key metadata outside our own hosting.
+- Self-hosting needs MySQL, Redis, ClickHouse and a vault service: far too heavy for the first stage's footprint. The managed version places key metadata outside our own hosting.
 - **Licence.** AGPL-3.0 (to verify). **Verdict: Rejected.**
 
 ## Key handling in the API

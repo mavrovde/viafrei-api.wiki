@@ -74,7 +74,7 @@ ADR-0003 to ADR-0005 record the choices this specification makes where earlier p
 
 ### Context
 
-The service must enforce a hard 2 s deadline with storage-side cancellation, protect a shared store with priority admission, run in a small memory footprint on a shared host at first, and be built largely with the help of AI coding agents. The candidates and their designs are on [[Architecture: Go|Architecture-Go]], [[Architecture: Rust|Architecture-Rust]] and [[Architecture: TypeScript|Architecture-TypeScript]].
+The service must enforce a hard 2 s deadline with storage-side cancellation, protect a shared store with priority admission, run in a small memory footprint at first, and be built largely with the help of AI coding agents. The candidates and their designs are on [[Architecture: Go|Architecture-Go]], [[Architecture: Rust|Architecture-Rust]] and [[Architecture: TypeScript|Architecture-TypeScript]].
 
 ### Options considered
 

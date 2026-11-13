@@ -53,7 +53,7 @@ The platform publishes a versioned set of read-only views (and a few parameteris
 
 **Why the platform owns the read contract:** the view definitions refer to internal storage, which must stay private. The API repository receives only a **contract file**: the list of views, columns, types, nullability, code lists and the contract version. No view body and no internal name is in it. What the contract describes, in substance, is the logical read model on [[Data Model|Data-Model]]: entities, fields, keys, code lists and retention classes under neutral names.
 
-**Why the API owns the access store:** keys and plans are the API's own domain. (Whether it lives in the same database cluster or a separate small database is an open owner decision; see [[Project Status|Project-Status]].)
+**Why the API owns the access store:** keys and plans are the API's own domain. (Whether it is a separate schema or a separate small database is an open owner decision; see [[Project Status|Project-Status]].)
 
 ### Keeping the API independent of platform storage
 
@@ -107,14 +107,14 @@ The cheap checks come first. A `304` is answered before admission, so it never t
 
 - One container, run as a non-root user, read-only filesystem, no secrets baked into the image.
 - Listens on a loopback port behind the existing TLS edge; the metrics endpoint is loopback only.
-- **Assumption:** the first deployment is on a shared single host beside the rest of the platform, with a tight memory limit and a small, hard-capped share of database connections. A later stage moves to a dedicated host, where pool sizes grow by configuration only, and a read replica, a central connection pooler and shared rate-limit state become options. See [[Roadmap|Roadmap]].
+- **Assumption:** the first deployment runs one instance with a tight memory limit and a small, hard-capped share of database connections. A later stage grows the pool sizes by configuration only, and a read replica, a central connection pooler and shared rate-limit state become options. See [[Roadmap|Roadmap]].
 
 ## Scaling stages (qualitative)
 
 | Stage | Shape | What changes |
 |---|---|---|
-| Start | one instance on a shared host | in-process limits and cache are exact; strict database share |
-| Growth | one instance on a dedicated host | larger pools and cache by configuration |
+| Start | one instance with tight limits | in-process limits and cache are exact; strict database share |
+| Growth | one instance with more capacity | larger pools and cache by configuration |
 | Scale-out | several instances | shared limit state (Valkey), a central pooler (PgBouncer), possibly a read replica and a thin gateway |
 
 Nothing in the design assumes the later stages; each is an addition, not a rewrite.

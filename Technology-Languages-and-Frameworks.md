@@ -89,7 +89,7 @@ Part of the [[Technology Evaluation|Technology-Evaluation]]. One section per opt
 
 - A huge ecosystem, first-class JDBC cancellation.
 - On the JVM, estimated 250–500 MB resident; native images are smaller but slow and memory-hungry to build.
-- **Licence.** Apache-2.0. **Verdict: Rejected** on memory for a shared host.
+- **Licence.** Apache-2.0. **Verdict: Rejected** on memory footprint.
 
 ## Java/Kotlin: Quarkus
 

@@ -61,6 +61,6 @@ The order may change after the owner's review of the endpoint list.
 - Webhooks or server-sent events for watching a situation.
 - OAuth 2.1 client credentials for enterprise integrations, once the specification is final.
 - A screen in the owner console for key management (the command-line tool comes first).
-- A dedicated host, larger pools, and then, if needed, several instances with shared limit state, a central connection pooler and a read replica.
+- More capacity, larger pools, and then, if needed, several instances with shared limit state, a central connection pooler and a read replica.
 - An OGC API – Features endpoint for GIS clients.
 - Bulk exports as asynchronous jobs.

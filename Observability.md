@@ -42,4 +42,4 @@ Exposed on a **loopback-only** Prometheus endpoint.
 
 ## Usage reporting
 
-Hourly usage per key and feature is stored in the access store (see [[Rate Limits and Priority|Rate-Limits-and-Priority]]) and shown to the operator. Dashboards reuse ViaFrei's existing operator console rather than adding new monitoring containers at the start. A dedicated Prometheus and Grafana setup is an option for a later stage.
+Hourly usage per key and feature is stored in the access store (see [[Rate Limits and Priority|Rate-Limits-and-Priority]]) and shown to the operator. It is shown in ViaFrei's operator dashboards rather than in new monitoring containers at the start. A dedicated Prometheus and Grafana setup is an option for a later stage.

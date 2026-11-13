@@ -11,7 +11,7 @@ Part of the [[Technical Specification|Technical-Specification]]. Prefixes: **CON
 | CON-003 | No request MAY run longer than 2 s. | [[Principles|Principles]] |
 | CON-004 | The API MUST NOT describe or expose how data is collected. | [[Vision and Goals|Vision-and-Goals]] |
 | CON-005 | Every answer MUST carry attribution; licence terms override product wishes. | [[Principles|Principles]] |
-| CON-006 | Hosting MUST be in Germany or the EU; at first on a shared host with a tight memory and connection budget. | [[Principles|Principles]], [[Architecture Overview|Architecture-Overview]] |
+| CON-006 | Hosting MUST be in Germany or the EU; at first with a tight memory and connection budget. | [[Principles|Principles]], [[Architecture Overview|Architecture-Overview]] |
 | CON-007 | The API MUST answer the same facts as the MCP server for the same input. | [[Vision and Goals|Vision-and-Goals]] |
 | CON-008 | The process MUST be public: repository, CI, releases and this wiki. | [[Development Process|Development-Process]] |
 | CON-009 | Tests MUST NOT call live data providers or production. | [[Testing and Quality|Testing-and-Quality]] |

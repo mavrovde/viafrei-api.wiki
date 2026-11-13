@@ -7,7 +7,7 @@ Before writing code, every serious option for each part of the API was evaluated
 These follow from the [[Principles|Principles]] and from the deployment assumptions on [[Architecture Overview|Architecture-Overview]]:
 
 - **Server-side query cancellation** within the 2 second deadline (not only giving up on the client side).
-- **A small memory footprint**, because the first deployment shares a host with the rest of the platform. Design budget: well under 200 MB of resident memory for the API, ideally far less, and nothing heavy running beside it.
+- **A small memory footprint**, because the first deployment runs with a tight memory limit. Design budget: well under 200 MB of resident memory for the API, ideally far less, and nothing heavy running beside it.
 - **A hard cap on database concurrency**, shared with the MCP server and the website.
 - **Strict typing and code-first OpenAPI 3.1**, so documentation cannot drift from code.
 - **Productivity with AI coding agents**, which do much of the implementation work under human review.
@@ -29,7 +29,7 @@ These follow from the [[Principles|Principles]] and from the deployment assumpti
 
 Scores from 1 (poor) to 5 (excellent), multiplied by the weight. These are judgements, not measurements; the [[Benchmark Plan|Benchmark-Plan]] tests the important ones.
 
-| Stack | Driver and server-side cancel (×3) | Memory on a shared host (×2) | Throughput (×1) | Code-first OpenAPI 3.1 and typing (×3) | Auth and limits ecosystem (×1) | AI agents and existing platform tooling (×3) | Operating cost with local CI (×2) | Fit with view contracts and existing gates (×2) | **Total / 85** |
+| Stack | Driver and server-side cancel (×3) | Memory footprint (×2) | Throughput (×1) | Code-first OpenAPI 3.1 and typing (×3) | Auth and limits ecosystem (×1) | AI agents and existing platform tooling (×3) | Operating cost with local CI (×2) | Fit with view contracts and existing gates (×2) | **Total / 85** |
 |---|---|---|---|---|---|---|---|---|---|
 | TypeScript / Fastify 5 (pg, zod) | 4 | 3 | 4 | 5 | 4 | 5 | 5 | 5 | **76** |
 | TypeScript / Hono (Node) | 4 | 3 | 4 | 4 | 3 | 5 | 5 | 5 | 72 |

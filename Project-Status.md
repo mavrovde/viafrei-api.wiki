@@ -24,9 +24,9 @@ There is **no running ViaFrei API** at this time. Nothing on these pages is a me
 
 ## Open decisions
 
-1. **Where the access store lives:** a separate store in the same database cluster, owned by the API repository (the working assumption), or a separate small database.
+1. **Where the access store lives:** a separate schema owned by the API repository (the working assumption), or a separate small database.
 2. **Plans and defaults:** whether there is a free public tier, and the default limits of each plan.
-3. **Deployment timing:** start on the current shared host with a tight memory limit, or wait for a dedicated host.
+3. **Deployment timing:** start small with a tight memory limit, or wait for more capacity.
 4. **The licence matrix:** for each source family, whether it may be served over the API, to which use classes, and with which conditions.
 5. **The public host name**: `api.viafrei.de` is recommended, with the version in the path. See [[API Address|API-Address]].
 
