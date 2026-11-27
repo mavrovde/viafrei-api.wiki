@@ -35,7 +35,7 @@ flowchart LR
 
 | ID | Requirement | Verification |
 |---|---|---|
-| REL-001 | Releases MUST be versioned with Semantic Versioning 2.0.0 and tagged `vX.Y.Z` on `main`; the version MUST be derived from Conventional Commits and kept in step with the platform version where the version-sync rule applies ([[Development Process|Development-Process]]). | Lint |
+| REL-001 | Releases MUST be versioned with Semantic Versioning 2.0.0 and tagged `vX.Y.Z` on `main`; the version MUST be derived from Conventional Commits ([[Development Process|Development-Process]]). The platform version `/v1/meta` reports is the API's own release version. | Lint |
 | REL-002 | Each release MUST publish release notes and a `CHANGELOG.md` section in Keep a Changelog 1.1.0 form (Added, Changed, Deprecated, Removed, Fixed, Security), listing every interface change with its requirement ids. | Lint |
 | REL-003 | Each release MUST publish, under the same version: the image digest, the SBOM, the provenance, the OpenAPI document and the documentation build. | Ops |
 | REL-004 | The same image digest MUST be promoted from staging to production; nothing is rebuilt between environments (Twelve-Factor V, build, release, run). | Ops |
