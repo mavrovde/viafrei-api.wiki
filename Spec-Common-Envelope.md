@@ -24,7 +24,7 @@ Every successful JSON data response is one object with three members:
 |---|---|---|---|
 | `requestId` | string | always | The request id, equal to the `X-Request-Id` header |
 | `generatedAt` | instant | always | When the service produced this body |
-| `asOf` | instant or null | data responses | The **oldest** `dataAsOf` among the families that contributed: a conservative "this is at least this fresh" |
+| `asOf` | instant or null | data responses | The **oldest** `dataAsOf` among the live families that contributed (a design threshold of `staleAfterS` up to 3 hours: a feed read at least hourly), or among all of them when none is live: a conservative "this is at least this fresh". A register (a daily or rarer load, the timetable, OpenStreetMap) states its own instant in `meta.freshness` only |
 | `language` | BCP 47 tag | always | The language of the texts in `data` |
 | `freshness[]` | array | data responses | One entry per contributing source family, see 1.2 |
 | `attribution[]` | array | data responses | One entry per contributing source family, see [[Spec: Data Licensing and Attribution|Spec-Data-Licensing-and-Attribution]] |
@@ -122,7 +122,7 @@ All values are placeholders, not data.
 | ENV-001 | Every successful JSON data response MUST have exactly the top-level members `data`, `meta` and `links`. | Contract |
 | ENV-002 | `meta.requestId`, `meta.generatedAt` and `meta.language` MUST be present on every successful response. | Contract |
 | ENV-003 | Every data response MUST carry non-empty `meta.attribution` and `meta.freshness` with one entry per contributing family, and every item in `data` that comes from one family MUST name it in `sourceFamily`. An empty result MUST still carry the attribution of the families that were consulted. | Contract |
-| ENV-004 | `meta.asOf` MUST equal the minimum `dataAsOf` of `meta.freshness`. | Unit |
+| ENV-004 | `meta.asOf` MUST equal the minimum `dataAsOf` of the `meta.freshness` entries whose `staleAfterS` is at most 10800 (3 hours), or of every entry when there is none such; null when one of those has no `dataAsOf`. | Unit |
 | ENV-005 | `meta.query` MUST report the resolved input, so that a client can see which place a free-text query was resolved to. | Handler |
 | ENV-006 | Warnings MUST use only the documented codes; a new code is an additive change and clients MUST tolerate unknown codes. | Contract |
 
