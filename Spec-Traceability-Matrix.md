@@ -22,7 +22,7 @@ Architecture decisions (ADR-0001 onward) are records, not requirements, and are 
 | DEV | 20 |
 | FR-ENERGY | 8 |
 | FR-PARK | 4 |
-| FR-PLACE | 8 |
+| FR-PLACE | 9 |
 | FR-ROAD | 11 |
 | FR-SVC | 6 |
 | FR-TRANSIT | 7 |
@@ -70,7 +70,7 @@ Architecture decisions (ADR-0001 onward) are records, not requirements, and are 
 | TST | 22 |
 | THR | 20 |
 | TM | 3 |
-| **Total** | **534** |
+| **Total** | **535** |
 
 | Method | Requirements |
 |---|---|
@@ -427,6 +427,7 @@ Source: [[Spec: Endpoints, Places|Spec-Endpoints-Places]]
 | FR-PLACE-006 | Requirements | Unit | Component | Functional | unit test tagged with the ID | pending |
 | FR-PLACE-007 | Requirements | Handler | Component integration | Functional | handler test tagged with the ID | pending |
 | FR-PLACE-008 | Requirements | Review | Static | Review | recorded review | pending |
+| FR-PLACE-009 | Requirements | Handler | Component integration | Functional | handler test tagged with the ID | pending |
 
 ### Endpoints, Roads
 

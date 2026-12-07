@@ -33,7 +33,8 @@ Defaults are design proposals. Ports shown are generic examples.
 | Key | Default | Bounds | Purpose |
 |---|---|---|---|
 | `db.url`, `db.admin_url` | secret, required | | read role and access-store role |
-| `db.pool_max` / `pool_min` / `admin_pool_max` | 4 / 1 / 2 | 1–16 / 0–max / 1–4 | `pool_max` equals the admission permits |
+| `db.pool_max` / `pool_min` / `admin_pool_max` | 4 / 1 / 2 | 1–64 / 0–max / 1–4 | `pool_max` equals the admission permits; at most `db.reader_connection_limit` |
+| `db.reader_connection_limit` | 16 | 1 – 1000 | the read role's connection limit as the database release deploying it sets it; boot refuses a larger `pool_max` |
 | `db.connect_timeout` / `max_conn_lifetime` / `max_conn_idle` | 2 s / 30 min / 5 min | | |
 | `db.statement_timeout_floor` / `cancel_grace` | 50 ms / 100 ms | 10 ms – 1 s | minimum useful budget; time allowed for a cancel to land |
 | `db.prepared` | statement cache | cache, describe, exec | prepared-statement mode |
@@ -129,6 +130,7 @@ These keys are required by the [[Technical Specification|Technical-Specification
 | `ratelimit.ip_state_ttl` | 10 min | 1 – 60 min | per-IP limiter state, memory only |
 | `ratelimit.instances` | 1 | 1 – 64 | divides per-key limits without shared state |
 | `tiers.per_key_inflight` | 4 | 1 – pool | permits one key may hold |
+| `admission.cards_inflight` | 0 (half of `tiers.per_key_inflight`, rounded up) | 0 – `tiers.per_key_inflight` | permits one bundled card read (`listPlaceCards`) may hold at once |
 | `auth.revocation_propagation` | 5 s | 1 – 60 s | revocation visible on every instance |
 | `auth.expiry_warning_days` | 14 | 0 – 90 | `key_expiring` warning |
 | `auth.failure_limit` | 10 per minute per address | 1 – 1 000 | authentication failures before `429` |

@@ -60,6 +60,8 @@ Part of the [[Technical Specification|Technical-Specification]]. Requirement pre
 | Read-contract check | VER-009 | `contract.expected` / `contract.poll` | built in / 5 min |
 | Admission queues and reservations | RATE-009 | `tiers.*.queue_len` / `queue_max_wait` | [[Configuration|Configuration]] |
 | Per-key concurrency | RATE-016 | `tiers.per_key_inflight` | 4 |
+| Bundled card read concurrency | FR-PLACE-009 | `admission.cards_inflight` | half of `tiers.per_key_inflight` |
+| Read role connection limit | NFR-CAP-002 | `db.reader_connection_limit` | 16 |
 | Anonymous per-IP limit | RATE-001 | `ratelimit.anon_rps` / `anon_burst` | 1 / 5 |
 | Per-IP state lifetime | NFR-PRIV-002, RATE-015 | `ratelimit.ip_state_ttl` | 10 min |
 | Limiter instance count | NFR-SCALE-003 | `ratelimit.instances` | 1 |
