@@ -70,12 +70,12 @@ Architecture decisions (ADR-0001 onward) are records, not requirements, and are 
 | TST | 22 |
 | THR | 20 |
 | TM | 3 |
-| **Total** | **535** |
+| **Total** | **536** |
 
 | Method | Requirements |
 |---|---|
 | Review | 104 |
-| Handler | 79 |
+| Handler | 81 |
 | Unit | 58 |
 | Ops | 52 |
 | Contract | 49 |
