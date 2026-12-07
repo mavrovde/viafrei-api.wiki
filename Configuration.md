@@ -33,8 +33,8 @@ Defaults are design proposals. Ports shown are generic examples.
 | Key | Default | Bounds | Purpose |
 |---|---|---|---|
 | `db.url`, `db.admin_url` | secret, required | | read role and access-store role |
-| `db.pool_max` / `pool_min` / `admin_pool_max` | 4 / 1 / 2 | 1–64 / 0–max / 1–4 | `pool_max` equals the admission permits; at most `db.reader_connection_limit` |
-| `db.reader_connection_limit` | 16 | 1 – 1000 | the read role's connection limit as the database release deploying it sets it; boot refuses a larger `pool_max` |
+| `db.pool_max` / `pool_min` / `admin_pool_max` | 4 / 1 / 2 | 1–64 / 0–max (at most 64) / 1–4 | `pool_max` equals the admission permits; at most half of `db.reader_connection_limit`, so a rollout's two pods fit |
+| `db.reader_connection_limit` | 16 | 1 – 1000 | the read role's connection limit as the database release deploying it sets it; boot refuses a `pool_max` above half of it |
 | `db.connect_timeout` / `max_conn_lifetime` / `max_conn_idle` | 2 s / 30 min / 5 min | | |
 | `db.statement_timeout_floor` / `cancel_grace` | 50 ms / 100 ms | 10 ms – 1 s | minimum useful budget; time allowed for a cancel to land |
 | `db.prepared` | statement cache | cache, describe, exec | prepared-statement mode |
