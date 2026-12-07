@@ -34,6 +34,8 @@ Defaults are design proposals. Ports shown are generic examples.
 |---|---|---|---|
 | `db.url`, `db.admin_url` | secret, required | | read role and access-store role |
 | `db.pool_max` / `pool_min` / `admin_pool_max` | 4 / 1 / 2 | 1–64 / 0–max (at most 64) / 1–4 | `pool_max` equals the admission permits; at most half of `db.reader_connection_limit`, so a rollout's two pods fit |
+| `db.warm_connections` | 0 (every one of `db.pool_max`) | 0 – `db.pool_max` | connections opened before the instance is ready |
+| `db.warm_statements` | empty (the place page's statements) | at most 256 names | named statements each new connection prepares as it opens; an unknown name refuses boot |
 | `db.reader_connection_limit` | 16 | 1 – 1000 | the read role's connection limit as the database release deploying it sets it; boot refuses a `pool_max` above half of it |
 | `db.connect_timeout` / `max_conn_lifetime` / `max_conn_idle` | 2 s / 30 min / 5 min | | |
 | `db.statement_timeout_floor` / `cancel_grace` | 50 ms / 100 ms | 10 ms – 1 s | minimum useful budget; time allowed for a cancel to land |
@@ -78,6 +80,7 @@ Defaults are design proposals. Ports shown are generic examples.
 |---|---|---|---|
 | `cache.enabled` / `max_bytes` / `max_ttl` / `freshness_poll` | on / 16 MiB / 1 h / 1 s | 0 – 256 MiB | |
 | `cache.max_age.<family>` | see [[Performance and Caching|Performance-and-Caching]] | 0 – 86 400 s | |
+| `cache.cards_failed_max_age` | 15 s | 1 s – 5 min | longest max-age of a place-cards answer while a card failed for a passing cause (5xx, 429, 408); the default is `breaker.open_for`'s |
 | `http.compress_min_bytes` / `gzip_level` / `brotli` / `zstd` | 1024 / 5 / on / off | | |
 | `http.cors.allowed_origins` / `max_age` | empty / 10 min | `*` refused with credentials | |
 | `pagination.default_limit` / `max_limit` / `cursor_ttl` | 50 / 500 / 1 h | 1 – 5000 | |
