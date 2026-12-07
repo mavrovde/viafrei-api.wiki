@@ -20,7 +20,7 @@ Architecture decisions (ADR-0001 onward) are records, not requirements, and are 
 | LIC | 12 |
 | DX | 11 |
 | DEV | 20 |
-| FR-ENERGY | 7 |
+| FR-ENERGY | 8 |
 | FR-PARK | 4 |
 | FR-PLACE | 8 |
 | FR-ROAD | 11 |
@@ -407,6 +407,7 @@ Source: [[Spec: Endpoints, Energy and Parking|Spec-Endpoints-Energy-and-Parking]
 | FR-ENERGY-005 | Requirements | Security | Non-functional system | Security | security test tagged with the ID | pending |
 | FR-ENERGY-006 | Requirements | Handler | Component integration | Functional | handler test tagged with the ID | pending |
 | FR-ENERGY-007 | Requirements | Unit | Component | Functional | unit test tagged with the ID | pending |
+| FR-ENERGY-008 | Requirements | Handler | Component integration | Functional | handler test tagged with the ID | pending |
 | FR-PARK-001 | Requirements | Handler | Component integration | Functional | handler test tagged with the ID | pending |
 | FR-PARK-002 | Requirements | Mapping | Integration | Functional | mapping golden test tagged with the ID | pending |
 | FR-PARK-003 | Requirements | Security | Non-functional system | Security | security test tagged with the ID | pending |
