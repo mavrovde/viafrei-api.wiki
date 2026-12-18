@@ -42,7 +42,7 @@ The p95 and p99 columns are the budgets of [[Performance and Caching|Performance
 | ID | Requirement | Verification |
 |---|---|---|
 | NFR-CAP-001 | **Assumption A-CAP-1:** the design load of one instance is 50 requests per second sustained and 200 per second for 10 s bursts, with the request mix of the benchmark. The service MUST meet NFR-PERF-003 at this load with the design resource limits. | Load |
-| NFR-CAP-002 | The service MUST hold its share of storage connections at or below `db.pool_max` and its role's connection limit at all loads, so that it can never starve other readers of the shared store. | Load |
+| NFR-CAP-002 | The service MUST hold its share of storage connections at or below `db.pool_max + db.keeper_pool_max + db.status_pool_max` (its request pool, the keepers' pool and the status reads' pool; the sum the boot check holds at half of `db.reader_connection_limit`) and its role's connection limit at all loads, so that it can never starve other readers of the shared store. | Load |
 | NFR-CAP-003 | Above capacity, throughput MUST stay flat (no collapse): excess requests are refused with `429` within 50 ms, not queued until they time out. | Load |
 
 ## 4. Payload and size limits
